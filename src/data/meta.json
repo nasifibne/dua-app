@@ -1,0 +1,1490 @@
+{
+ "surahs": [
+  {
+   "n": 1,
+   "start": 0,
+   "ayahs": 7,
+   "order": 5,
+   "rukus": 1,
+   "ar": "الفاتحة",
+   "tname": "Al-Faatiha",
+   "en": "The Opening",
+   "type": "makki"
+  },
+  {
+   "n": 2,
+   "start": 7,
+   "ayahs": 286,
+   "order": 87,
+   "rukus": 40,
+   "ar": "البقرة",
+   "tname": "Al-Baqara",
+   "en": "The Cow",
+   "type": "madani"
+  },
+  {
+   "n": 3,
+   "start": 293,
+   "ayahs": 200,
+   "order": 89,
+   "rukus": 20,
+   "ar": "آل عمران",
+   "tname": "Aal-i-Imraan",
+   "en": "The Family of Imraan",
+   "type": "madani"
+  },
+  {
+   "n": 4,
+   "start": 493,
+   "ayahs": 176,
+   "order": 92,
+   "rukus": 24,
+   "ar": "النساء",
+   "tname": "An-Nisaa",
+   "en": "The Women",
+   "type": "madani"
+  },
+  {
+   "n": 5,
+   "start": 669,
+   "ayahs": 120,
+   "order": 112,
+   "rukus": 16,
+   "ar": "المائدة",
+   "tname": "Al-Maaida",
+   "en": "The Table",
+   "type": "madani"
+  },
+  {
+   "n": 6,
+   "start": 789,
+   "ayahs": 165,
+   "order": 55,
+   "rukus": 20,
+   "ar": "الأنعام",
+   "tname": "Al-An'aam",
+   "en": "The Cattle",
+   "type": "makki"
+  },
+  {
+   "n": 7,
+   "start": 954,
+   "ayahs": 206,
+   "order": 39,
+   "rukus": 24,
+   "ar": "الأعراف",
+   "tname": "Al-A'raaf",
+   "en": "The Heights",
+   "type": "makki"
+  },
+  {
+   "n": 8,
+   "start": 1160,
+   "ayahs": 75,
+   "order": 88,
+   "rukus": 10,
+   "ar": "الأنفال",
+   "tname": "Al-Anfaal",
+   "en": "The Spoils of War",
+   "type": "madani"
+  },
+  {
+   "n": 9,
+   "start": 1235,
+   "ayahs": 129,
+   "order": 113,
+   "rukus": 16,
+   "ar": "التوبة",
+   "tname": "At-Tawba",
+   "en": "The Repentance",
+   "type": "madani"
+  },
+  {
+   "n": 10,
+   "start": 1364,
+   "ayahs": 109,
+   "order": 51,
+   "rukus": 11,
+   "ar": "يونس",
+   "tname": "Yunus",
+   "en": "Jonas",
+   "type": "makki"
+  },
+  {
+   "n": 11,
+   "start": 1473,
+   "ayahs": 123,
+   "order": 52,
+   "rukus": 10,
+   "ar": "هود",
+   "tname": "Hud",
+   "en": "Hud",
+   "type": "makki"
+  },
+  {
+   "n": 12,
+   "start": 1596,
+   "ayahs": 111,
+   "order": 53,
+   "rukus": 12,
+   "ar": "يوسف",
+   "tname": "Yusuf",
+   "en": "Joseph",
+   "type": "makki"
+  },
+  {
+   "n": 13,
+   "start": 1707,
+   "ayahs": 43,
+   "order": 96,
+   "rukus": 6,
+   "ar": "الرعد",
+   "tname": "Ar-Ra'd",
+   "en": "The Thunder",
+   "type": "madani"
+  },
+  {
+   "n": 14,
+   "start": 1750,
+   "ayahs": 52,
+   "order": 72,
+   "rukus": 7,
+   "ar": "ابراهيم",
+   "tname": "Ibrahim",
+   "en": "Abraham",
+   "type": "makki"
+  },
+  {
+   "n": 15,
+   "start": 1802,
+   "ayahs": 99,
+   "order": 54,
+   "rukus": 6,
+   "ar": "الحجر",
+   "tname": "Al-Hijr",
+   "en": "The Rock",
+   "type": "makki"
+  },
+  {
+   "n": 16,
+   "start": 1901,
+   "ayahs": 128,
+   "order": 70,
+   "rukus": 16,
+   "ar": "النحل",
+   "tname": "An-Nahl",
+   "en": "The Bee",
+   "type": "makki"
+  },
+  {
+   "n": 17,
+   "start": 2029,
+   "ayahs": 111,
+   "order": 50,
+   "rukus": 12,
+   "ar": "الإسراء",
+   "tname": "Al-Israa",
+   "en": "The Night Journey",
+   "type": "makki"
+  },
+  {
+   "n": 18,
+   "start": 2140,
+   "ayahs": 110,
+   "order": 69,
+   "rukus": 12,
+   "ar": "الكهف",
+   "tname": "Al-Kahf",
+   "en": "The Cave",
+   "type": "makki"
+  },
+  {
+   "n": 19,
+   "start": 2250,
+   "ayahs": 98,
+   "order": 44,
+   "rukus": 6,
+   "ar": "مريم",
+   "tname": "Maryam",
+   "en": "Mary",
+   "type": "makki"
+  },
+  {
+   "n": 20,
+   "start": 2348,
+   "ayahs": 135,
+   "order": 45,
+   "rukus": 8,
+   "ar": "طه",
+   "tname": "Taa-Haa",
+   "en": "Taa-Haa",
+   "type": "makki"
+  },
+  {
+   "n": 21,
+   "start": 2483,
+   "ayahs": 112,
+   "order": 73,
+   "rukus": 7,
+   "ar": "الأنبياء",
+   "tname": "Al-Anbiyaa",
+   "en": "The Prophets",
+   "type": "makki"
+  },
+  {
+   "n": 22,
+   "start": 2595,
+   "ayahs": 78,
+   "order": 103,
+   "rukus": 10,
+   "ar": "الحج",
+   "tname": "Al-Hajj",
+   "en": "The Pilgrimage",
+   "type": "madani"
+  },
+  {
+   "n": 23,
+   "start": 2673,
+   "ayahs": 118,
+   "order": 74,
+   "rukus": 6,
+   "ar": "المؤمنون",
+   "tname": "Al-Muminoon",
+   "en": "The Believers",
+   "type": "makki"
+  },
+  {
+   "n": 24,
+   "start": 2791,
+   "ayahs": 64,
+   "order": 102,
+   "rukus": 9,
+   "ar": "النور",
+   "tname": "An-Noor",
+   "en": "The Light",
+   "type": "madani"
+  },
+  {
+   "n": 25,
+   "start": 2855,
+   "ayahs": 77,
+   "order": 42,
+   "rukus": 6,
+   "ar": "الفرقان",
+   "tname": "Al-Furqaan",
+   "en": "The Criterion",
+   "type": "makki"
+  },
+  {
+   "n": 26,
+   "start": 2932,
+   "ayahs": 227,
+   "order": 47,
+   "rukus": 11,
+   "ar": "الشعراء",
+   "tname": "Ash-Shu'araa",
+   "en": "The Poets",
+   "type": "makki"
+  },
+  {
+   "n": 27,
+   "start": 3159,
+   "ayahs": 93,
+   "order": 48,
+   "rukus": 7,
+   "ar": "النمل",
+   "tname": "An-Naml",
+   "en": "The Ant",
+   "type": "makki"
+  },
+  {
+   "n": 28,
+   "start": 3252,
+   "ayahs": 88,
+   "order": 49,
+   "rukus": 8,
+   "ar": "القصص",
+   "tname": "Al-Qasas",
+   "en": "The Stories",
+   "type": "makki"
+  },
+  {
+   "n": 29,
+   "start": 3340,
+   "ayahs": 69,
+   "order": 85,
+   "rukus": 7,
+   "ar": "العنكبوت",
+   "tname": "Al-Ankaboot",
+   "en": "The Spider",
+   "type": "makki"
+  },
+  {
+   "n": 30,
+   "start": 3409,
+   "ayahs": 60,
+   "order": 84,
+   "rukus": 6,
+   "ar": "الروم",
+   "tname": "Ar-Room",
+   "en": "The Romans",
+   "type": "makki"
+  },
+  {
+   "n": 31,
+   "start": 3469,
+   "ayahs": 34,
+   "order": 57,
+   "rukus": 3,
+   "ar": "لقمان",
+   "tname": "Luqman",
+   "en": "Luqman",
+   "type": "makki"
+  },
+  {
+   "n": 32,
+   "start": 3503,
+   "ayahs": 30,
+   "order": 75,
+   "rukus": 3,
+   "ar": "السجدة",
+   "tname": "As-Sajda",
+   "en": "The Prostration",
+   "type": "makki"
+  },
+  {
+   "n": 33,
+   "start": 3533,
+   "ayahs": 73,
+   "order": 90,
+   "rukus": 9,
+   "ar": "الأحزاب",
+   "tname": "Al-Ahzaab",
+   "en": "The Clans",
+   "type": "madani"
+  },
+  {
+   "n": 34,
+   "start": 3606,
+   "ayahs": 54,
+   "order": 58,
+   "rukus": 6,
+   "ar": "سبإ",
+   "tname": "Saba",
+   "en": "Sheba",
+   "type": "makki"
+  },
+  {
+   "n": 35,
+   "start": 3660,
+   "ayahs": 45,
+   "order": 43,
+   "rukus": 5,
+   "ar": "فاطر",
+   "tname": "Faatir",
+   "en": "The Originator",
+   "type": "makki"
+  },
+  {
+   "n": 36,
+   "start": 3705,
+   "ayahs": 83,
+   "order": 41,
+   "rukus": 5,
+   "ar": "يس",
+   "tname": "Yaseen",
+   "en": "Yaseen",
+   "type": "makki"
+  },
+  {
+   "n": 37,
+   "start": 3788,
+   "ayahs": 182,
+   "order": 56,
+   "rukus": 5,
+   "ar": "الصافات",
+   "tname": "As-Saaffaat",
+   "en": "Those drawn up in Ranks",
+   "type": "makki"
+  },
+  {
+   "n": 38,
+   "start": 3970,
+   "ayahs": 88,
+   "order": 38,
+   "rukus": 5,
+   "ar": "ص",
+   "tname": "Saad",
+   "en": "The letter Saad",
+   "type": "makki"
+  },
+  {
+   "n": 39,
+   "start": 4058,
+   "ayahs": 75,
+   "order": 59,
+   "rukus": 8,
+   "ar": "الزمر",
+   "tname": "Az-Zumar",
+   "en": "The Groups",
+   "type": "makki"
+  },
+  {
+   "n": 40,
+   "start": 4133,
+   "ayahs": 85,
+   "order": 60,
+   "rukus": 9,
+   "ar": "غافر",
+   "tname": "Al-Ghaafir",
+   "en": "The Forgiver",
+   "type": "makki"
+  },
+  {
+   "n": 41,
+   "start": 4218,
+   "ayahs": 54,
+   "order": 61,
+   "rukus": 6,
+   "ar": "فصلت",
+   "tname": "Fussilat",
+   "en": "Explained in detail",
+   "type": "makki"
+  },
+  {
+   "n": 42,
+   "start": 4272,
+   "ayahs": 53,
+   "order": 62,
+   "rukus": 5,
+   "ar": "الشورى",
+   "tname": "Ash-Shura",
+   "en": "Consultation",
+   "type": "makki"
+  },
+  {
+   "n": 43,
+   "start": 4325,
+   "ayahs": 89,
+   "order": 63,
+   "rukus": 7,
+   "ar": "الزخرف",
+   "tname": "Az-Zukhruf",
+   "en": "Ornaments of gold",
+   "type": "makki"
+  },
+  {
+   "n": 44,
+   "start": 4414,
+   "ayahs": 59,
+   "order": 64,
+   "rukus": 3,
+   "ar": "الدخان",
+   "tname": "Ad-Dukhaan",
+   "en": "The Smoke",
+   "type": "makki"
+  },
+  {
+   "n": 45,
+   "start": 4473,
+   "ayahs": 37,
+   "order": 65,
+   "rukus": 4,
+   "ar": "الجاثية",
+   "tname": "Al-Jaathiya",
+   "en": "Crouching",
+   "type": "makki"
+  },
+  {
+   "n": 46,
+   "start": 4510,
+   "ayahs": 35,
+   "order": 66,
+   "rukus": 4,
+   "ar": "الأحقاف",
+   "tname": "Al-Ahqaf",
+   "en": "The Dunes",
+   "type": "makki"
+  },
+  {
+   "n": 47,
+   "start": 4545,
+   "ayahs": 38,
+   "order": 95,
+   "rukus": 4,
+   "ar": "محمد",
+   "tname": "Muhammad",
+   "en": "Muhammad",
+   "type": "madani"
+  },
+  {
+   "n": 48,
+   "start": 4583,
+   "ayahs": 29,
+   "order": 111,
+   "rukus": 4,
+   "ar": "الفتح",
+   "tname": "Al-Fath",
+   "en": "The Victory",
+   "type": "madani"
+  },
+  {
+   "n": 49,
+   "start": 4612,
+   "ayahs": 18,
+   "order": 106,
+   "rukus": 2,
+   "ar": "الحجرات",
+   "tname": "Al-Hujuraat",
+   "en": "The Inner Apartments",
+   "type": "madani"
+  },
+  {
+   "n": 50,
+   "start": 4630,
+   "ayahs": 45,
+   "order": 34,
+   "rukus": 3,
+   "ar": "ق",
+   "tname": "Qaaf",
+   "en": "The letter Qaaf",
+   "type": "makki"
+  },
+  {
+   "n": 51,
+   "start": 4675,
+   "ayahs": 60,
+   "order": 67,
+   "rukus": 3,
+   "ar": "الذاريات",
+   "tname": "Adh-Dhaariyat",
+   "en": "The Winnowing Winds",
+   "type": "makki"
+  },
+  {
+   "n": 52,
+   "start": 4735,
+   "ayahs": 49,
+   "order": 76,
+   "rukus": 2,
+   "ar": "الطور",
+   "tname": "At-Tur",
+   "en": "The Mount",
+   "type": "makki"
+  },
+  {
+   "n": 53,
+   "start": 4784,
+   "ayahs": 62,
+   "order": 23,
+   "rukus": 3,
+   "ar": "النجم",
+   "tname": "An-Najm",
+   "en": "The Star",
+   "type": "makki"
+  },
+  {
+   "n": 54,
+   "start": 4846,
+   "ayahs": 55,
+   "order": 37,
+   "rukus": 3,
+   "ar": "القمر",
+   "tname": "Al-Qamar",
+   "en": "The Moon",
+   "type": "makki"
+  },
+  {
+   "n": 55,
+   "start": 4901,
+   "ayahs": 78,
+   "order": 97,
+   "rukus": 3,
+   "ar": "الرحمن",
+   "tname": "Ar-Rahmaan",
+   "en": "The Beneficent",
+   "type": "madani"
+  },
+  {
+   "n": 56,
+   "start": 4979,
+   "ayahs": 96,
+   "order": 46,
+   "rukus": 3,
+   "ar": "الواقعة",
+   "tname": "Al-Waaqia",
+   "en": "The Inevitable",
+   "type": "makki"
+  },
+  {
+   "n": 57,
+   "start": 5075,
+   "ayahs": 29,
+   "order": 94,
+   "rukus": 4,
+   "ar": "الحديد",
+   "tname": "Al-Hadid",
+   "en": "The Iron",
+   "type": "madani"
+  },
+  {
+   "n": 58,
+   "start": 5104,
+   "ayahs": 22,
+   "order": 105,
+   "rukus": 3,
+   "ar": "المجادلة",
+   "tname": "Al-Mujaadila",
+   "en": "The Pleading Woman",
+   "type": "madani"
+  },
+  {
+   "n": 59,
+   "start": 5126,
+   "ayahs": 24,
+   "order": 101,
+   "rukus": 3,
+   "ar": "الحشر",
+   "tname": "Al-Hashr",
+   "en": "The Exile",
+   "type": "madani"
+  },
+  {
+   "n": 60,
+   "start": 5150,
+   "ayahs": 13,
+   "order": 91,
+   "rukus": 2,
+   "ar": "الممتحنة",
+   "tname": "Al-Mumtahana",
+   "en": "She that is to be examined",
+   "type": "madani"
+  },
+  {
+   "n": 61,
+   "start": 5163,
+   "ayahs": 14,
+   "order": 109,
+   "rukus": 2,
+   "ar": "الصف",
+   "tname": "As-Saff",
+   "en": "The Ranks",
+   "type": "madani"
+  },
+  {
+   "n": 62,
+   "start": 5177,
+   "ayahs": 11,
+   "order": 110,
+   "rukus": 2,
+   "ar": "الجمعة",
+   "tname": "Al-Jumu'a",
+   "en": "Friday",
+   "type": "madani"
+  },
+  {
+   "n": 63,
+   "start": 5188,
+   "ayahs": 11,
+   "order": 104,
+   "rukus": 2,
+   "ar": "المنافقون",
+   "tname": "Al-Munaafiqoon",
+   "en": "The Hypocrites",
+   "type": "madani"
+  },
+  {
+   "n": 64,
+   "start": 5199,
+   "ayahs": 18,
+   "order": 108,
+   "rukus": 2,
+   "ar": "التغابن",
+   "tname": "At-Taghaabun",
+   "en": "Mutual Disillusion",
+   "type": "madani"
+  },
+  {
+   "n": 65,
+   "start": 5217,
+   "ayahs": 12,
+   "order": 99,
+   "rukus": 2,
+   "ar": "الطلاق",
+   "tname": "At-Talaaq",
+   "en": "Divorce",
+   "type": "madani"
+  },
+  {
+   "n": 66,
+   "start": 5229,
+   "ayahs": 12,
+   "order": 107,
+   "rukus": 2,
+   "ar": "التحريم",
+   "tname": "At-Tahrim",
+   "en": "The Prohibition",
+   "type": "madani"
+  },
+  {
+   "n": 67,
+   "start": 5241,
+   "ayahs": 30,
+   "order": 77,
+   "rukus": 2,
+   "ar": "الملك",
+   "tname": "Al-Mulk",
+   "en": "The Sovereignty",
+   "type": "makki"
+  },
+  {
+   "n": 68,
+   "start": 5271,
+   "ayahs": 52,
+   "order": 2,
+   "rukus": 2,
+   "ar": "القلم",
+   "tname": "Al-Qalam",
+   "en": "The Pen",
+   "type": "makki"
+  },
+  {
+   "n": 69,
+   "start": 5323,
+   "ayahs": 52,
+   "order": 78,
+   "rukus": 2,
+   "ar": "الحاقة",
+   "tname": "Al-Haaqqa",
+   "en": "The Reality",
+   "type": "makki"
+  },
+  {
+   "n": 70,
+   "start": 5375,
+   "ayahs": 44,
+   "order": 79,
+   "rukus": 2,
+   "ar": "المعارج",
+   "tname": "Al-Ma'aarij",
+   "en": "The Ascending Stairways",
+   "type": "makki"
+  },
+  {
+   "n": 71,
+   "start": 5419,
+   "ayahs": 28,
+   "order": 71,
+   "rukus": 2,
+   "ar": "نوح",
+   "tname": "Nooh",
+   "en": "Noah",
+   "type": "makki"
+  },
+  {
+   "n": 72,
+   "start": 5447,
+   "ayahs": 28,
+   "order": 40,
+   "rukus": 2,
+   "ar": "الجن",
+   "tname": "Al-Jinn",
+   "en": "The Jinn",
+   "type": "makki"
+  },
+  {
+   "n": 73,
+   "start": 5475,
+   "ayahs": 20,
+   "order": 3,
+   "rukus": 2,
+   "ar": "المزمل",
+   "tname": "Al-Muzzammil",
+   "en": "The Enshrouded One",
+   "type": "makki"
+  },
+  {
+   "n": 74,
+   "start": 5495,
+   "ayahs": 56,
+   "order": 4,
+   "rukus": 2,
+   "ar": "المدثر",
+   "tname": "Al-Muddaththir",
+   "en": "The Cloaked One",
+   "type": "makki"
+  },
+  {
+   "n": 75,
+   "start": 5551,
+   "ayahs": 40,
+   "order": 31,
+   "rukus": 2,
+   "ar": "القيامة",
+   "tname": "Al-Qiyaama",
+   "en": "The Resurrection",
+   "type": "makki"
+  },
+  {
+   "n": 76,
+   "start": 5591,
+   "ayahs": 31,
+   "order": 98,
+   "rukus": 2,
+   "ar": "الانسان",
+   "tname": "Al-Insaan",
+   "en": "Man",
+   "type": "madani"
+  },
+  {
+   "n": 77,
+   "start": 5622,
+   "ayahs": 50,
+   "order": 33,
+   "rukus": 2,
+   "ar": "المرسلات",
+   "tname": "Al-Mursalaat",
+   "en": "The Emissaries",
+   "type": "makki"
+  },
+  {
+   "n": 78,
+   "start": 5672,
+   "ayahs": 40,
+   "order": 80,
+   "rukus": 2,
+   "ar": "النبإ",
+   "tname": "An-Naba",
+   "en": "The Announcement",
+   "type": "makki"
+  },
+  {
+   "n": 79,
+   "start": 5712,
+   "ayahs": 46,
+   "order": 81,
+   "rukus": 2,
+   "ar": "النازعات",
+   "tname": "An-Naazi'aat",
+   "en": "Those who drag forth",
+   "type": "makki"
+  },
+  {
+   "n": 80,
+   "start": 5758,
+   "ayahs": 42,
+   "order": 24,
+   "rukus": 1,
+   "ar": "عبس",
+   "tname": "Abasa",
+   "en": "He frowned",
+   "type": "makki"
+  },
+  {
+   "n": 81,
+   "start": 5800,
+   "ayahs": 29,
+   "order": 7,
+   "rukus": 1,
+   "ar": "التكوير",
+   "tname": "At-Takwir",
+   "en": "The Overthrowing",
+   "type": "makki"
+  },
+  {
+   "n": 82,
+   "start": 5829,
+   "ayahs": 19,
+   "order": 82,
+   "rukus": 1,
+   "ar": "الإنفطار",
+   "tname": "Al-Infitaar",
+   "en": "The Cleaving",
+   "type": "makki"
+  },
+  {
+   "n": 83,
+   "start": 5848,
+   "ayahs": 36,
+   "order": 86,
+   "rukus": 1,
+   "ar": "المطففين",
+   "tname": "Al-Mutaffifin",
+   "en": "Defrauding",
+   "type": "makki"
+  },
+  {
+   "n": 84,
+   "start": 5884,
+   "ayahs": 25,
+   "order": 83,
+   "rukus": 1,
+   "ar": "الإنشقاق",
+   "tname": "Al-Inshiqaaq",
+   "en": "The Splitting Open",
+   "type": "makki"
+  },
+  {
+   "n": 85,
+   "start": 5909,
+   "ayahs": 22,
+   "order": 27,
+   "rukus": 1,
+   "ar": "البروج",
+   "tname": "Al-Burooj",
+   "en": "The Constellations",
+   "type": "makki"
+  },
+  {
+   "n": 86,
+   "start": 5931,
+   "ayahs": 17,
+   "order": 36,
+   "rukus": 1,
+   "ar": "الطارق",
+   "tname": "At-Taariq",
+   "en": "The Morning Star",
+   "type": "makki"
+  },
+  {
+   "n": 87,
+   "start": 5948,
+   "ayahs": 19,
+   "order": 8,
+   "rukus": 1,
+   "ar": "الأعلى",
+   "tname": "Al-A'laa",
+   "en": "The Most High",
+   "type": "makki"
+  },
+  {
+   "n": 88,
+   "start": 5967,
+   "ayahs": 26,
+   "order": 68,
+   "rukus": 1,
+   "ar": "الغاشية",
+   "tname": "Al-Ghaashiya",
+   "en": "The Overwhelming",
+   "type": "makki"
+  },
+  {
+   "n": 89,
+   "start": 5993,
+   "ayahs": 30,
+   "order": 10,
+   "rukus": 1,
+   "ar": "الفجر",
+   "tname": "Al-Fajr",
+   "en": "The Dawn",
+   "type": "makki"
+  },
+  {
+   "n": 90,
+   "start": 6023,
+   "ayahs": 20,
+   "order": 35,
+   "rukus": 1,
+   "ar": "البلد",
+   "tname": "Al-Balad",
+   "en": "The City",
+   "type": "makki"
+  },
+  {
+   "n": 91,
+   "start": 6043,
+   "ayahs": 15,
+   "order": 26,
+   "rukus": 1,
+   "ar": "الشمس",
+   "tname": "Ash-Shams",
+   "en": "The Sun",
+   "type": "makki"
+  },
+  {
+   "n": 92,
+   "start": 6058,
+   "ayahs": 21,
+   "order": 9,
+   "rukus": 1,
+   "ar": "الليل",
+   "tname": "Al-Lail",
+   "en": "The Night",
+   "type": "makki"
+  },
+  {
+   "n": 93,
+   "start": 6079,
+   "ayahs": 11,
+   "order": 11,
+   "rukus": 1,
+   "ar": "الضحى",
+   "tname": "Ad-Dhuhaa",
+   "en": "The Morning Hours",
+   "type": "makki"
+  },
+  {
+   "n": 94,
+   "start": 6090,
+   "ayahs": 8,
+   "order": 12,
+   "rukus": 1,
+   "ar": "الشرح",
+   "tname": "Ash-Sharh",
+   "en": "The Consolation",
+   "type": "makki"
+  },
+  {
+   "n": 95,
+   "start": 6098,
+   "ayahs": 8,
+   "order": 28,
+   "rukus": 1,
+   "ar": "التين",
+   "tname": "At-Tin",
+   "en": "The Fig",
+   "type": "makki"
+  },
+  {
+   "n": 96,
+   "start": 6106,
+   "ayahs": 19,
+   "order": 1,
+   "rukus": 1,
+   "ar": "العلق",
+   "tname": "Al-Alaq",
+   "en": "The Clot",
+   "type": "makki"
+  },
+  {
+   "n": 97,
+   "start": 6125,
+   "ayahs": 5,
+   "order": 25,
+   "rukus": 1,
+   "ar": "القدر",
+   "tname": "Al-Qadr",
+   "en": "The Power, Fate",
+   "type": "makki"
+  },
+  {
+   "n": 98,
+   "start": 6130,
+   "ayahs": 8,
+   "order": 100,
+   "rukus": 1,
+   "ar": "البينة",
+   "tname": "Al-Bayyina",
+   "en": "The Evidence",
+   "type": "madani"
+  },
+  {
+   "n": 99,
+   "start": 6138,
+   "ayahs": 8,
+   "order": 93,
+   "rukus": 1,
+   "ar": "الزلزلة",
+   "tname": "Az-Zalzala",
+   "en": "The Earthquake",
+   "type": "madani"
+  },
+  {
+   "n": 100,
+   "start": 6146,
+   "ayahs": 11,
+   "order": 14,
+   "rukus": 1,
+   "ar": "العاديات",
+   "tname": "Al-Aadiyaat",
+   "en": "The Chargers",
+   "type": "makki"
+  },
+  {
+   "n": 101,
+   "start": 6157,
+   "ayahs": 11,
+   "order": 30,
+   "rukus": 1,
+   "ar": "القارعة",
+   "tname": "Al-Qaari'a",
+   "en": "The Calamity",
+   "type": "makki"
+  },
+  {
+   "n": 102,
+   "start": 6168,
+   "ayahs": 8,
+   "order": 16,
+   "rukus": 1,
+   "ar": "التكاثر",
+   "tname": "At-Takaathur",
+   "en": "Competition",
+   "type": "makki"
+  },
+  {
+   "n": 103,
+   "start": 6176,
+   "ayahs": 3,
+   "order": 13,
+   "rukus": 1,
+   "ar": "العصر",
+   "tname": "Al-Asr",
+   "en": "The Declining Day, Epoch",
+   "type": "makki"
+  },
+  {
+   "n": 104,
+   "start": 6179,
+   "ayahs": 9,
+   "order": 32,
+   "rukus": 1,
+   "ar": "الهمزة",
+   "tname": "Al-Humaza",
+   "en": "The Traducer",
+   "type": "makki"
+  },
+  {
+   "n": 105,
+   "start": 6188,
+   "ayahs": 5,
+   "order": 19,
+   "rukus": 1,
+   "ar": "الفيل",
+   "tname": "Al-Fil",
+   "en": "The Elephant",
+   "type": "makki"
+  },
+  {
+   "n": 106,
+   "start": 6193,
+   "ayahs": 4,
+   "order": 29,
+   "rukus": 1,
+   "ar": "قريش",
+   "tname": "Quraish",
+   "en": "Quraysh",
+   "type": "makki"
+  },
+  {
+   "n": 107,
+   "start": 6197,
+   "ayahs": 7,
+   "order": 17,
+   "rukus": 1,
+   "ar": "الماعون",
+   "tname": "Al-Maa'un",
+   "en": "Almsgiving",
+   "type": "makki"
+  },
+  {
+   "n": 108,
+   "start": 6204,
+   "ayahs": 3,
+   "order": 15,
+   "rukus": 1,
+   "ar": "الكوثر",
+   "tname": "Al-Kawthar",
+   "en": "Abundance",
+   "type": "makki"
+  },
+  {
+   "n": 109,
+   "start": 6207,
+   "ayahs": 6,
+   "order": 18,
+   "rukus": 1,
+   "ar": "الكافرون",
+   "tname": "Al-Kaafiroon",
+   "en": "The Disbelievers",
+   "type": "makki"
+  },
+  {
+   "n": 110,
+   "start": 6213,
+   "ayahs": 3,
+   "order": 114,
+   "rukus": 1,
+   "ar": "النصر",
+   "tname": "An-Nasr",
+   "en": "Divine Support",
+   "type": "madani"
+  },
+  {
+   "n": 111,
+   "start": 6216,
+   "ayahs": 5,
+   "order": 6,
+   "rukus": 1,
+   "ar": "المسد",
+   "tname": "Al-Masad",
+   "en": "The Palm Fibre",
+   "type": "makki"
+  },
+  {
+   "n": 112,
+   "start": 6221,
+   "ayahs": 4,
+   "order": 22,
+   "rukus": 1,
+   "ar": "الإخلاص",
+   "tname": "Al-Ikhlaas",
+   "en": "Sincerity",
+   "type": "makki"
+  },
+  {
+   "n": 113,
+   "start": 6225,
+   "ayahs": 5,
+   "order": 20,
+   "rukus": 1,
+   "ar": "الفلق",
+   "tname": "Al-Falaq",
+   "en": "The Dawn",
+   "type": "makki"
+  },
+  {
+   "n": 114,
+   "start": 6230,
+   "ayahs": 6,
+   "order": 21,
+   "rukus": 1,
+   "ar": "الناس",
+   "tname": "An-Naas",
+   "en": "Mankind",
+   "type": "makki"
+  }
+ ],
+ "juz": [
+  {
+   "n": 1,
+   "s": 1,
+   "a": 1
+  },
+  {
+   "n": 2,
+   "s": 2,
+   "a": 142
+  },
+  {
+   "n": 3,
+   "s": 2,
+   "a": 253
+  },
+  {
+   "n": 4,
+   "s": 3,
+   "a": 93
+  },
+  {
+   "n": 5,
+   "s": 4,
+   "a": 24
+  },
+  {
+   "n": 6,
+   "s": 4,
+   "a": 148
+  },
+  {
+   "n": 7,
+   "s": 5,
+   "a": 82
+  },
+  {
+   "n": 8,
+   "s": 6,
+   "a": 111
+  },
+  {
+   "n": 9,
+   "s": 7,
+   "a": 88
+  },
+  {
+   "n": 10,
+   "s": 8,
+   "a": 41
+  },
+  {
+   "n": 11,
+   "s": 9,
+   "a": 93
+  },
+  {
+   "n": 12,
+   "s": 11,
+   "a": 6
+  },
+  {
+   "n": 13,
+   "s": 12,
+   "a": 53
+  },
+  {
+   "n": 14,
+   "s": 15,
+   "a": 1
+  },
+  {
+   "n": 15,
+   "s": 17,
+   "a": 1
+  },
+  {
+   "n": 16,
+   "s": 18,
+   "a": 75
+  },
+  {
+   "n": 17,
+   "s": 21,
+   "a": 1
+  },
+  {
+   "n": 18,
+   "s": 23,
+   "a": 1
+  },
+  {
+   "n": 19,
+   "s": 25,
+   "a": 21
+  },
+  {
+   "n": 20,
+   "s": 27,
+   "a": 56
+  },
+  {
+   "n": 21,
+   "s": 29,
+   "a": 46
+  },
+  {
+   "n": 22,
+   "s": 33,
+   "a": 31
+  },
+  {
+   "n": 23,
+   "s": 36,
+   "a": 28
+  },
+  {
+   "n": 24,
+   "s": 39,
+   "a": 32
+  },
+  {
+   "n": 25,
+   "s": 41,
+   "a": 47
+  },
+  {
+   "n": 26,
+   "s": 46,
+   "a": 1
+  },
+  {
+   "n": 27,
+   "s": 51,
+   "a": 31
+  },
+  {
+   "n": 28,
+   "s": 58,
+   "a": 1
+  },
+  {
+   "n": 29,
+   "s": 67,
+   "a": 1
+  },
+  {
+   "n": 30,
+   "s": 78,
+   "a": 1
+  }
+ ],
+ "sajda": [
+  {
+   "s": 7,
+   "a": 206,
+   "t": "recommended"
+  },
+  {
+   "s": 13,
+   "a": 15,
+   "t": "recommended"
+  },
+  {
+   "s": 16,
+   "a": 50,
+   "t": "recommended"
+  },
+  {
+   "s": 17,
+   "a": 109,
+   "t": "recommended"
+  },
+  {
+   "s": 19,
+   "a": 58,
+   "t": "recommended"
+  },
+  {
+   "s": 22,
+   "a": 18,
+   "t": "recommended"
+  },
+  {
+   "s": 22,
+   "a": 77,
+   "t": "recommended"
+  },
+  {
+   "s": 25,
+   "a": 60,
+   "t": "recommended"
+  },
+  {
+   "s": 27,
+   "a": 26,
+   "t": "recommended"
+  },
+  {
+   "s": 32,
+   "a": 15,
+   "t": "obligatory"
+  },
+  {
+   "s": 38,
+   "a": 24,
+   "t": "recommended"
+  },
+  {
+   "s": 41,
+   "a": 38,
+   "t": "obligatory"
+  },
+  {
+   "s": 53,
+   "a": 62,
+   "t": "obligatory"
+  },
+  {
+   "s": 84,
+   "a": 21,
+   "t": "recommended"
+  },
+  {
+   "s": 96,
+   "a": 19,
+   "t": "obligatory"
+  }
+ ],
+ "tanzilLicense": "# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK\n#====================================================================\n#\n#  Tanzil Quran Text (Uthmani, Version 1.1)\n#  Copyright (C) 2007-2026 Tanzil Project\n#  License: Creative Commons Attribution 3.0\n#\n#  This copy of the Quran text is carefully produced, highly \n#  verified and continuously monitored by a group of specialists \n#  at Tanzil Project.\n#\n#  TERMS OF USE:\n#\n#  - Permission is granted to copy and distribute verbatim copies \n#    of this text, but CHANGING IT IS NOT ALLOWED.\n#\n#  - This Quran text can be used in any website or application, \n#    provided that its source (Tanzil Project) is clearly indicated, \n#    and a link is made to tanzil.net to enable users to keep\n#    track of changes.\n#\n#  - This copyright notice shall be included in all verbatim copies \n#    of the text, and shall be reproduced appropriately in all files \n#    derived from or containing substantial portion of this text.\n#\n#  Please check updates at: http://tanzil.net/updates/\n#\n#====================================================================",
+ "translationVersion": "",
+ "fetched": "2026-12-08"
+}

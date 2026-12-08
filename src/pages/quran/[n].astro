@@ -1,0 +1,350 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import ReadingSettings from '../../components/ReadingSettings.astro';
+import { SURAHS, JUZ, SAJDA, bnNum, loadSurah } from '../../lib/quran.js';
+import { isPronApproved } from '../../config.js';
+import '@fontsource/amiri-quran/400.css';
+import '@fontsource/noto-serif-bengali/600.css';
+
+export function getStaticPaths() {
+  return Array.from({ length: 114 }, (_, i) => ({ params: { n: String(i + 1) } }));
+}
+
+const n = +Astro.params.n;
+const s = SURAHS[n - 1];
+const prev = SURAHS[n - 2];
+const next = SURAHS[n];
+const raw = await loadSurah(n);
+
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const arNum = (x) => String(x).replace(/[0-9]/g, (d) => AR_DIGITS[d]);
+const esc = (x) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// Tanzil puts the Bismillah at the start of ayah 1 of each surah (except 1 and 9). Like printed mushafs,
+// we show those first four words once above the surah, exactly as Tanzil has them (95 and 97 carry a shadda
+// on the ba). The Arabic text itself is never edited; it is only split for display.
+let bismillah = null;
+if (n !== 1 && n !== 9) {
+  const words = raw[0].ar.split(' ');
+  const ref = (await loadSurah(1))[0].ar.split(' '); // Al-Fatiha 1:1 is the Bismillah
+  if (words[0].startsWith('ب') && words.slice(1, 4).join(' ') === ref.slice(1, 4).join(' ')) bismillah = words.slice(0, 4).join(' ');
+}
+const showBismillah = !!bismillah;
+const juzStarts = new Map(JUZ.filter((j) => j.s === n).map((j) => [j.a, j.n]));
+const sajdaAyahs = new Set(SAJDA.filter((x) => x.s === n).map((x) => x.a));
+
+const ayahs = raw.map((x) => {
+  let ar = x.ar;
+  if (bismillah && x.a === 1) ar = ar.slice(bismillah.length + 1);
+  // Remove the leading "১. " numbering from the translation; footnote markers become small superscripts.
+  const bnText = x.bn.replace(/^\s*[০-৯0-9]+\s*\.\s*/, '');
+  const bnHtml = esc(bnText).replace(/\[([০-৯0-9]+)\]/g, '<sup class="fn" data-num>$1</sup>');
+  return { ...x, ar, bnHtml, juz: juzStarts.get(x.a), sajda: sajdaAyahs.has(x.a) };
+});
+const title = `সূরা ${s.bn} (${s.tname}) — বাংলা অর্থসহ`;
+const desc = `সূরা ${s.bn} (${s.ar}) — ${bnNum(s.ayahs)} আয়াত, ${s.type === 'makki' ? 'মাক্কী' : 'মাদানী'}। আরবি ও বাংলা অর্থ, ড. আবু বকর মুহাম্মাদ যাকারিয়ার অনুবাদ।`;
+---
+<Base active="quran" title={title} description={desc}>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+  </svg>
+
+  <header class="surah-head">
+    <div class="wrap narrow">
+      <p class="sh-kicker"><T bn={`সূরা ${bnNum(n)}`} en={`Surah ${n}`} /></p>
+      <p class="sh-ar" lang="ar" dir="rtl">{s.ar}</p>
+      <h1 class="sh-title"><span data-l="bn">{s.bn}</span><span data-l="en">{s.tname}</span></h1>
+      <p class="sh-meta">
+        <span data-l="bn">{s.bnMeaning}</span><span data-l="en">{s.en}</span>{' · '}
+        <span data-num>{bnNum(s.ayahs)}</span> <T bn="আয়াত" en="ayahs" />{' · '}
+        {s.type === 'makki' ? <T bn="মাক্কী" en="Makki" /> : <T bn="মাদানী" en="Madani" />}
+      </p>
+    </div>
+  </header>
+
+  <div class="reader-bar">
+    <div class="wrap narrow rb-row">
+      <a class="icon-btn" href="/quran/" aria-label="সব সূরা / All surahs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </a>
+      <form class="jump" id="jump">
+        <label for="jump-in" class="sr-only"><T bn="আয়াতে যান" en="Go to ayah" /></label>
+        <input id="jump-in" type="text" inputmode="numeric" placeholder="আয়াত নং / Ayah" autocomplete="off" />
+        <button class="btn" type="submit"><T bn="যান" en="Go" /></button>
+      </form>
+      <button class="icon-btn aa" id="open-settings" type="button" aria-label="পড়ার সেটিংস / Reading settings">Aa</button>
+    </div>
+  </div>
+
+  <div class="wrap narrow reader" data-surah={n} data-name-bn={s.bn} data-name-en={s.tname} data-pron={isPronApproved(n) ? 'approved' : 'draft'}>
+    <p class="pron-banner" id="pron-banner" hidden></p>
+    {showBismillah && <p class="bismillah" lang="ar" dir="rtl">{bismillah}</p>}
+
+    {ayahs.map((x) => (
+      <>
+        {x.juz && x.a !== 1 && <div class="juz-divider"><span><T bn={`পারা ${bnNum(x.juz)} শুরু`} en={`Para ${x.juz} begins`} /></span></div>}
+        <article class="ayah" id={`a${x.a}`} data-a={x.a}>
+          <div class="ayah-top">
+            <span class="anum" data-num>{bnNum(x.a)}</span>
+            {x.juz && x.a === 1 && n !== 1 && <span class="chip"><T bn={`পারা ${bnNum(x.juz)}`} en={`Para ${x.juz}`} /></span>}
+            {x.sajda && <span class="chip sajda"><T bn="সিজদার আয়াত" en="Sajdah" /></span>}
+            <div class="actions">
+              {x.fn && <button class="icon-btn" data-act="note" type="button" aria-expanded="false" title="টীকা / Notes"><svg><use href="#i-note" /></svg><span class="sr-only">টীকা</span></button>}
+              <button class="icon-btn" data-act="copy" type="button" title="কপি / Copy"><svg><use href="#i-copy" /></svg><span class="sr-only">কপি</span></button>
+              <button class="icon-btn" data-act="mark" type="button" aria-pressed="false" title="বুকমার্ক / Bookmark"><svg fill="none"><use href="#i-mark" /></svg><span class="sr-only">বুকমার্ক</span></button>
+              <button class="icon-btn" data-act="share" type="button" title="শেয়ার / Share"><svg><use href="#i-share" /></svg><span class="sr-only">শেয়ার</span></button>
+            </div>
+          </div>
+          <p class="ar" lang="ar" dir="rtl">{x.ar}<span class="end" aria-hidden="true"> ﴿{arNum(x.a)}﴾</span></p>
+          <p class="bn" set:html={x.bnHtml} />
+          {x.fn && <div class="notes" hidden></div>}
+        </article>
+      </>
+    ))}
+
+    <nav class="pager" aria-label="Surah navigation">
+      {prev ? <a class="btn ghost" href={`/quran/${prev.n}/`} rel="prev">← <span data-l="bn">{prev.bn}</span><span data-l="en">{prev.tname}</span></a> : <span />}
+      {next ? <a class="btn" href={`/quran/${next.n}/`} rel="next"><span data-l="bn">{next.bn}</span><span data-l="en">{next.tname}</span> →</a> : <span />}
+    </nav>
+
+    <p class="credit muted">
+      <T bn="আরবি পাঠ: Tanzil Quran Text (Uthmani 1.1), tanzil.net — CC BY 3.0, অপরিবর্তিত। বাংলা অনুবাদ ও টীকা: ড. আবু বকর মুহাম্মাদ যাকারিয়া, QuranEnc.com থেকে, অপরিবর্তিত।" en="Arabic text: Tanzil Quran Text (Uthmani 1.1), tanzil.net — CC BY 3.0, unchanged. Bangla translation and notes: Dr. Abu Bakr Muhammad Zakaria, from QuranEnc.com, unchanged." />
+      <a href="https://tanzil.net" rel="noopener">tanzil.net</a> · <a href="https://quranenc.com/bn/browse/bengali_zakaria" rel="noopener">quranenc.com</a>
+    </p>
+  </div>
+
+  <dialog class="sheet" id="settings-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h2 id="sheet-title"><T bn="পড়ার সেটিংস" en="Reading settings" /></h2>
+        <form method="dialog"><button class="icon-btn" aria-label="বন্ধ / Close">✕</button></form>
+      </div>
+      <ReadingSettings idPrefix="sheet" />
+    </div>
+  </dialog>
+</Base>
+
+<style>
+  .surah-head { background: linear-gradient(rgba(11,61,46,.9), rgba(11,61,46,.9)), var(--pattern), var(--deep); color: var(--on-deep); text-align: center; padding: 18px 0 22px; position: relative; isolation: isolate; }
+  .sh-kicker { margin: 0; opacity: .8; font-size: .9rem; }
+  .sh-ar { font-family: var(--font-ar); font-size: 2.4rem; margin: 0; color: var(--gold); line-height: 1.6; }
+  .sh-title { font-family: var(--font-head); font-size: clamp(1.6rem, 6vw, 2.1rem); margin: 0; color: #fff; }
+  .sh-meta { margin: 4px 0 0; opacity: .88; }
+
+  .reader-bar { position: sticky; top: 60px; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .rb-row { display: flex; align-items: center; gap: 8px; padding-block: 6px; }
+  .jump { display: flex; gap: 6px; flex: 1; max-width: 260px; margin-left: auto; }
+  .jump input { min-height: 40px; }
+  .jump .btn { min-height: 40px; padding: 0 14px; }
+  .aa { font-weight: 700; font-size: 1.1rem; color: var(--primary); border: 1px solid var(--line); }
+  [data-theme='dark'] .aa { color: #7fd1a3; }
+
+  .reader { padding-top: 12px; }
+  .bismillah { font-family: var(--font-ar); font-size: calc(var(--ar-size) * 1.05); text-align: center; color: var(--primary); margin: 12px 0 16px; line-height: 2.2; }
+  [data-theme='dark'] .bismillah { color: #9fdcb9; }
+
+  .ayah { background: var(--soft); border-radius: var(--radius); padding: 10px 16px 16px; margin-bottom: 12px; scroll-margin-top: 130px; border: 1px solid transparent; transition: border-color .3s; }
+  .ayah:target, .ayah.flash { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
+  .ayah-top { display: flex; align-items: center; gap: 8px; }
+  .anum {
+    display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 4px; border-radius: 999px;
+    border: 2px solid var(--gold); color: var(--primary); font-weight: 600; font-size: .9rem; background: var(--card);
+  }
+  [data-theme='dark'] .anum { color: #9fdcb9; }
+  .chip.sajda { background: var(--gold); color: #2a2100; }
+  .actions { margin-left: auto; display: flex; }
+  .actions svg { width: 20px; height: 20px; }
+  .ar {
+    font-family: var(--font-ar); font-size: var(--ar-size); line-height: 2.2; margin: 8px 0 6px;
+    text-align: right; color: var(--text); word-spacing: .05em;
+  }
+  .ar .end { color: var(--primary); font-size: .8em; white-space: nowrap; }
+  [data-theme='dark'] .ar .end { color: #9fdcb9; }
+  .bn { font-size: var(--bn-size); line-height: 1.75; margin: 0; color: var(--text); }
+  .bn :global(.fn) { color: var(--gold-ink); font-size: .7em; font-weight: 600; padding: 0 2px; vertical-align: super; line-height: 0; }
+  .bn :global(.fn)::before { content: '['; } .bn :global(.fn)::after { content: ']'; }
+  [data-layers='ar'] .bn, [data-layers='ar'] .notes { display: none; }
+  .reader :global(.pron) { font-size: calc(var(--bn-size) * .95); line-height: 1.7; margin: 0 0 8px; color: #3B6A53; font-weight: 500; }
+  [data-theme='dark'] .reader :global(.pron) { color: #9CC7AE; }
+  [data-theme='sepia'] .reader :global(.pron) { color: #46603F; }
+  .reader :global(.pron.bism) { text-align: center; margin-top: -8px; margin-bottom: 16px; }
+  .reader[data-pron-state='draft'] :global(.pron) { border-left: 3px dashed var(--gold); padding-left: 10px; }
+  .pron-banner { margin: 6px 0 12px; padding: 10px 14px; border-radius: 12px; background: #FFF6DA; color: #5A4500; border: 1px solid #E8D48A; font-size: .92rem; }
+  [data-theme='dark'] .pron-banner { background: #2D2710; color: #E9D9A0; border-color: #5A4C1E; }
+  .notes { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: calc(var(--bn-size) * .88); line-height: 1.7; color: var(--muted); }
+  .notes :global(b) { color: var(--text); }
+  .juz-divider { display: flex; align-items: center; gap: 10px; margin: 22px 0 14px; color: var(--gold-ink); font-weight: 600; font-size: .95rem; }
+  .juz-divider::before, .juz-divider::after { content: ''; flex: 1; height: 1px; background: var(--gold); opacity: .6; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin: 28px 0 12px; }
+  .credit { font-size: .82rem; margin-top: 20px; }
+
+  .sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 88vh; border-radius: 20px 20px 0 0; background: var(--card); color: var(--text); }
+  @media (min-width: 700px) { .sheet { margin: auto; border-radius: 20px; } }
+  .sheet::backdrop { background: rgba(8, 30, 22, .5); }
+  .sheet-inner { padding: 16px 20px 28px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .sheet-head h2 { margin: 0; font-size: 1.2rem; }
+  html { scroll-padding-top: 130px; }
+</style>
+
+<script>
+  import { getBookmarks, setBookmarks, setLastRead, t, num, toEn, getSettings, isReviewMode } from '../../lib/store.js';
+  import { toast, copyText } from '../../lib/ui.js';
+
+  const reader = document.querySelector<HTMLElement>('.reader')!;
+  const surah = +reader.dataset.surah!;
+  const nameBn = reader.dataset.nameBn!, nameEn = reader.dataset.nameEn!;
+  const surahName = () => t(`সূরা ${nameBn}`, `Surah ${nameEn}`);
+
+  // Bangla pronunciation: loaded from its own file only when the reader turns it on.
+  // Unapproved (draft) text is shown only in review mode.
+  const pronApproved = reader.dataset.pron === 'approved';
+  const banner = document.getElementById('pron-banner')!;
+  let pronLoaded: Promise<void> | null = null;
+  function loadPron() {
+    pronLoaded ??= fetch(`/data/pron/${surah}.json`).then((r) => r.json()).then((d: { b: string | null; a: string[] }) => {
+      const bism = reader.querySelector('.bismillah');
+      if (bism && d.b) bism.insertAdjacentElement('afterend', Object.assign(document.createElement('p'), { className: 'pron bism', textContent: d.b }));
+      reader.querySelectorAll<HTMLElement>('.ayah').forEach((el) => {
+        const text = d.a[+el.dataset.a! - 1];
+        if (text) el.querySelector('.ar')!.insertAdjacentElement('afterend', Object.assign(document.createElement('p'), { className: 'pron', textContent: text }));
+      });
+    });
+    return pronLoaded;
+  }
+  function syncPron() {
+    const want = getSettings().layers === 'all';
+    const allowed = pronApproved || isReviewMode();
+    reader.dataset.pronState = allowed ? (pronApproved ? 'approved' : 'draft') : 'off';
+    const show = want && allowed;
+    reader.querySelectorAll<HTMLElement>('.pron').forEach((p) => { p.hidden = !show; });
+    banner.hidden = !(want && (!pronApproved));
+    if (want && !pronApproved) {
+      banner.textContent = isReviewMode()
+        ? t('রিভিউ মোড: এই উচ্চারণ স্বয়ংক্রিয়ভাবে তৈরি খসড়া, এখনো আলেম দ্বারা যাচাই হয়নি। ভুল পেলে সূরা ও আয়াত নম্বরসহ লিখে রাখুন।', 'Review mode: this pronunciation is an automatic draft, not yet checked by an alem. Note any mistakes with surah and ayah number.')
+        : t('এই সূরার বাংলা উচ্চারণ এখনো যাচাই করা হয়নি, তাই দেখানো হচ্ছে না।', 'The Bangla pronunciation for this surah has not been checked yet, so it is not shown.');
+    }
+    if (show && !pronLoaded) loadPron().then(syncPron).catch(() => { pronLoaded = null; banner.hidden = false; banner.textContent = t('উচ্চারণ লোড করা যায়নি। ইন্টারনেট সংযোগ দেখুন।', 'Could not load pronunciation. Check your connection.'); });
+  }
+  window.addEventListener('mehrab:settings', syncPron);
+  syncPron();
+
+  // Settings sheet
+  const sheet = document.getElementById('settings-sheet') as HTMLDialogElement;
+  document.getElementById('open-settings')!.addEventListener('click', () => sheet.showModal());
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+
+  // Jump to ayah
+  document.getElementById('jump')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('jump-in') as HTMLInputElement;
+    const a = parseInt(toEn(input.value), 10);
+    const el = document.getElementById(`a${a}`);
+    if (!el) { toast(t('এই নম্বরের আয়াত নেই', 'No such ayah')); return; }
+    history.replaceState(null, '', `#a${a}`);
+    el.scrollIntoView({ behavior: 'smooth' });
+    el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800);
+    input.blur();
+  });
+
+  // Bookmarks
+  const marks = () => getBookmarks() as { s: number; a: number; text?: string; t?: number }[];
+  function paintMarks() {
+    const set = new Set(marks().filter((b) => b.s === surah).map((b) => b.a));
+    reader.querySelectorAll<HTMLElement>('.ayah').forEach((el) => {
+      const on = set.has(+el.dataset.a!);
+      const btn = el.querySelector('[data-act=mark]')!;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+  paintMarks();
+
+  const plainBn = (el: Element) => {
+    const c = el.querySelector('.bn')!.cloneNode(true) as HTMLElement;
+    c.querySelectorAll('sup').forEach((x) => x.remove());
+    return c.textContent!.trim();
+  };
+  const plainAr = (el: Element) => {
+    const c = el.querySelector('.ar')!.cloneNode(true) as HTMLElement;
+    c.querySelector('.end')?.remove();
+    return c.textContent!.trim();
+  };
+
+  // Footnotes, loaded on demand in chunks of 10 ayahs
+  const noteCache = new Map<number, Promise<Record<string, string>>>();
+  function loadNotes(a: number) {
+    const chunk = Math.floor((a - 1) / 10);
+    if (!noteCache.has(chunk)) noteCache.set(chunk, fetch(`/data/notes/${surah}/${chunk}.json`).then((r) => r.json()));
+    return noteCache.get(chunk)!;
+  }
+  // Notes come from QuranEnc as text with <b> tags: escape everything, then allow only <b>.
+  const safeNote = (s: string) => s
+    .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
+    .replace(/&lt;(\/?)b&gt;/g, '<$1b>')
+    .replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+
+  reader.addEventListener('click', async (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-act]');
+    if (!btn) return;
+    const el = btn.closest<HTMLElement>('.ayah')!;
+    const a = +el.dataset.a!;
+    const ref = `${surahName()}, ${t('আয়াত', 'ayah')} ${num(a)}`;
+    const url = `${location.origin}/quran/${surah}/#a${a}`;
+    switch (btn.dataset.act) {
+      case 'copy': {
+        const pron = el.querySelector<HTMLElement>('.pron:not([hidden])')?.textContent;
+        const ok = await copyText(`${plainAr(el)}\n\n${pron ? pron + '\n\n' : ''}${plainBn(el)}\n— ${ref}`);
+        toast(ok ? t('কপি হয়েছে', 'Copied') : t('কপি করা যায়নি', 'Could not copy'));
+        break;
+      }
+      case 'mark': {
+        const list = marks();
+        const i = list.findIndex((b) => b.s === surah && b.a === a);
+        if (i >= 0) { list.splice(i, 1); toast(t('বুকমার্ক সরানো হয়েছে', 'Bookmark removed')); }
+        else { list.unshift({ s: surah, a, text: plainBn(el).slice(0, 120), t: Date.now() }); toast(t('বুকমার্ক করা হয়েছে', 'Bookmarked')); }
+        setBookmarks(list); paintMarks();
+        break;
+      }
+      case 'share': {
+        const text = `${plainBn(el)}\n— ${ref}`;
+        if (navigator.share) { try { await navigator.share({ title: ref, text, url }); } catch {} }
+        else { await copyText(`${text}\n${url}`); toast(t('লিংক কপি হয়েছে', 'Link copied')); }
+        break;
+      }
+      case 'note': {
+        const box = el.querySelector<HTMLElement>('.notes')!;
+        const open = box.hidden;
+        btn.setAttribute('aria-expanded', String(open));
+        if (!open) { box.hidden = true; break; }
+        box.hidden = false;
+        if (!box.dataset.loaded) {
+          box.textContent = t('লোড হচ্ছে…', 'Loading…');
+          try {
+            const notes = await loadNotes(a);
+            box.innerHTML = safeNote(notes[a] || '');
+            box.dataset.loaded = '1';
+          } catch { box.textContent = t('টীকা লোড করা যায়নি। ইন্টারনেট সংযোগ দেখুন।', 'Could not load notes. Check your connection.'); }
+        }
+        break;
+      }
+    }
+  });
+
+  // Remember the last ayah read: the first ayah whose top is near the top of the screen.
+  let saveTimer: number | undefined;
+  const visible = new Set<HTMLElement>();
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) en.isIntersecting ? visible.add(en.target as HTMLElement) : visible.delete(en.target as HTMLElement);
+    clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => {
+      const first = [...visible].sort((x, y) => +x.dataset.a! - +y.dataset.a!)[0];
+      if (first) setLastRead({ s: surah, a: +first.dataset.a!, name: nameEn });
+    }, 800);
+  }, { rootMargin: '-130px 0px -55% 0px' });
+  reader.querySelectorAll<HTMLElement>('.ayah').forEach((el) => io.observe(el));
+</script>

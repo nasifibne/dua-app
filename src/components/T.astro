@@ -1,0 +1,5 @@
+---
+// Bilingual text: both are rendered, CSS shows the chosen language.
+const { bn, en } = Astro.props;
+---
+<span data-l="bn">{bn}</span><span data-l="en">{en}</span>

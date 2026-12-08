@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+---
+<Base title="ইন্টারনেট নেই">
+  <div class="wrap narrow off">
+    <h1 class="page-title"><T bn="ইন্টারনেট সংযোগ নেই" en="You are offline" /></h1>
+    <p><T bn="এই পৃষ্ঠাটি এখনো এই ফোনে সংরক্ষিত হয়নি। ইন্টারনেট চালু হলে আবার চেষ্টা করুন।" en="This page has not been saved on this device yet. Try again when you are online." /></p>
+    <p class="muted"><T bn="যে সূরাগুলো আগে খুলেছেন সেগুলো ইন্টারনেট ছাড়াও পড়া যাবে। নামাজের সময়ও কাজ করবে।" en="Surahs you opened before can still be read offline, and prayer times still work." /></p>
+    <div class="actions">
+      <button class="btn" type="button" onclick="location.reload()"><T bn="আবার চেষ্টা করুন" en="Try again" /></button>
+      <a class="btn ghost" href="/"><T bn="নামাজের সময়" en="Prayer times" /></a>
+      <a class="btn ghost" href="/quran/"><T bn="কুরআন" en="Quran" /></a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .off { padding-top: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+</style>

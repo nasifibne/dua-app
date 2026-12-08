@@ -1,0 +1,104 @@
+---
+// Quran reading options. Used in the surah page's sheet and on the Settings page.
+import T from './T.astro';
+const { idPrefix = 'rs' } = Astro.props;
+const id = (x) => `${idPrefix}-${x}`;
+---
+<div class="rs" data-reading-settings>
+  <fieldset>
+    <legend><T bn="কী দেখাবে" en="What to show" /></legend>
+    <label class="opt"><input type="radio" name={id('layers')} value="ar" /> <T bn="শুধু আরবি" en="Arabic only" /></label>
+    <label class="opt"><input type="radio" name={id('layers')} value="ar-bn" /> <T bn="আরবি + বাংলা অর্থ" en="Arabic + Bangla meaning" /></label>
+    <label class="opt disabled" data-pron-option><input type="radio" name={id('layers')} value="all" disabled /> <T bn="আরবি + উচ্চারণ + অর্থ" en="Arabic + pronunciation + meaning" /> <span class="chip" data-pron-chip><T bn="শীঘ্রই" en="Soon" /></span></label>
+  </fieldset>
+
+  <div class="range">
+    <label for={id('ar')}><T bn="আরবি লেখার আকার" en="Arabic text size" /> <output data-out="arSize"></output></label>
+    <input type="range" id={id('ar')} min="24" max="52" step="2" data-key="arSize" />
+    <p class="preview-ar" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ</p>
+  </div>
+  <div class="range">
+    <label for={id('bn')}><T bn="বাংলা লেখার আকার" en="Bangla text size" /> <output data-out="bnSize"></output></label>
+    <input type="range" id={id('bn')} min="15" max="28" step="1" data-key="bnSize" />
+  </div>
+
+  <fieldset>
+    <legend><T bn="পড়ার মোড" en="Reading mode" /></legend>
+    <div class="themes">
+      <label class="theme light"><input type="radio" name={id('theme')} value="light" /> <T bn="দিন" en="Light" /></label>
+      <label class="theme sepia"><input type="radio" name={id('theme')} value="sepia" /> <T bn="সেপিয়া" en="Sepia" /></label>
+      <label class="theme dark"><input type="radio" name={id('theme')} value="dark" /> <T bn="রাত" en="Night" /></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><T bn="আরবি লিপি" en="Arabic script" /></legend>
+    <label class="opt"><input type="radio" name={id('script')} value="uthmani" checked /> <T bn="উসমানী (মাদানী ছাপা)" en="Uthmani (Madani print)" /></label>
+    <label class="opt disabled"><input type="radio" name={id('script')} value="indopak" disabled /> <T bn="ইন্দো-পাক" en="IndoPak" /> <span class="chip"><T bn="শীঘ্রই" en="Soon" /></span></label>
+  </fieldset>
+</div>
+
+<style>
+  .rs { display: grid; gap: 18px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+  legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+  .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+  .opt:has(input:checked) { border-color: var(--primary); background: var(--soft); }
+  .opt.disabled { opacity: .6; cursor: default; }
+  input[type='radio'] { accent-color: var(--primary); width: 18px; height: 18px; }
+  .range { display: grid; gap: 4px; }
+  .range label { font-weight: 600; display: flex; justify-content: space-between; }
+  .range output { font-weight: 400; color: var(--muted); }
+  input[type='range'] { width: 100%; accent-color: var(--primary); min-height: 32px; }
+  .preview-ar { font-family: var(--font-ar); font-size: var(--ar-size); margin: 0; line-height: 2; text-align: center; }
+  .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .theme { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; border-radius: 12px; border: 2px solid var(--line); cursor: pointer; font-weight: 500; }
+  .theme input { position: absolute; opacity: 0; }
+  .theme.light { background: #FBFDF9; color: #1B2B22; }
+  .theme.sepia { background: #F6F0DE; color: #2A2A1C; }
+  .theme.dark { background: #0F1A14; color: #E6EFE9; }
+  .theme:has(input:checked) { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+  .theme:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+</style>
+
+<script>
+  import { getSettings, saveSettings, num, isReviewMode, t } from '../lib/store.js';
+  import { anyPronApproved } from '../config.js';
+
+  // Pronunciation is offered once any surah is approved, or to reviewers in review mode.
+  const pronOn = anyPronApproved() || isReviewMode();
+  document.querySelectorAll<HTMLElement>('[data-pron-option]').forEach((opt) => {
+    if (!pronOn) return;
+    opt.classList.remove('disabled');
+    opt.querySelector('input')!.disabled = false;
+    const chip = opt.querySelector<HTMLElement>('[data-pron-chip]')!;
+    if (isReviewMode()) chip.textContent = t('খসড়া · যাচাই চলছে', 'Draft · under review');
+    else chip.hidden = true;
+  });
+  function sync(root: Element) {
+    const s = getSettings() as any;
+    root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) => {
+      const key = r.name.split('-').pop()!;
+      if (key === 'layers') r.checked = r.value === s.layers;
+      if (key === 'theme') r.checked = r.value === s.theme;
+    });
+    root.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((r) => { r.value = s[r.dataset.key!]; });
+    root.querySelectorAll<HTMLOutputElement>('output[data-out]').forEach((o) => { o.textContent = num(s[o.dataset.out!]) + 'px'; });
+  }
+  document.querySelectorAll('[data-reading-settings]').forEach((root) => {
+    sync(root);
+    root.addEventListener('change', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.type === 'radio') {
+        const key = el.name.split('-').pop();
+        if (key === 'layers') saveSettings({ layers: el.value });
+        if (key === 'theme') saveSettings({ theme: el.value });
+      }
+    });
+    root.addEventListener('input', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.type === 'range') saveSettings({ [el.dataset.key!]: +el.value });
+    });
+    window.addEventListener('mehrab:settings', () => sync(root));
+  });
+</script>

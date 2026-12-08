@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+---
+<Base active="bookmarks" title="বুকমার্ক">
+  <div class="wrap narrow">
+    <h1 class="page-title"><T bn="বুকমার্ক" en="Bookmarks" /></h1>
+    <p class="muted"><T bn="বুকমার্ক শুধু এই ফোনে/ব্রাউজারে সংরক্ষিত থাকে।" en="Bookmarks are saved only on this device and browser." /></p>
+    <ul class="bm-list" id="list"></ul>
+    <div class="card empty" id="empty" hidden>
+      <p><T bn="এখনো কোনো বুকমার্ক নেই। কোনো আয়াতের পাশে বুকমার্ক চিহ্নে চাপ দিন।" en="No bookmarks yet. Tap the bookmark icon next to any ayah." /></p>
+      <a class="btn" href="/quran/"><T bn="কুরআন পড়ুন" en="Read the Quran" /></a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .bm-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+  .bm { display: flex; gap: 8px; align-items: flex-start; padding: 14px 8px 14px 16px; }
+  .bm a { flex: 1; text-decoration: none; color: inherit; }
+  .bm strong { color: var(--primary); display: block; }
+  [data-theme='dark'] .bm strong { color: #7fd1a3; }
+  .bm p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+  .empty { padding: 20px; text-align: center; }
+</style>
+
+<script>
+  import { getBookmarks, setBookmarks, t, num } from '../lib/store.js';
+  import { SURAH_BN } from '../data/surah-bn.js';
+  import { toast } from '../lib/ui.js';
+
+  function render() {
+    const list = getBookmarks();
+    const ul = document.getElementById('list')!;
+    ul.innerHTML = '';
+    document.getElementById('empty')!.hidden = list.length > 0;
+    for (const b of list) {
+      const li = document.createElement('li');
+      li.className = 'card bm';
+      const a = document.createElement('a');
+      a.href = `/quran/${b.s}/#a${b.a}`;
+      const strong = document.createElement('strong');
+      strong.textContent = t(`সূরা ${SURAH_BN[b.s - 1][0]}, আয়াত ${num(b.a)}`, `Surah ${b.s}, ayah ${b.a}`);
+      const p = document.createElement('p');
+      p.textContent = (b.text || '') + (b.text && b.text.length >= 120 ? '…' : '');
+      a.append(strong, p);
+      const del = document.createElement('button');
+      del.className = 'icon-btn'; del.type = 'button'; del.textContent = '✕';
+      del.setAttribute('aria-label', t('বুকমার্ক মুছুন', 'Remove bookmark'));
+      del.addEventListener('click', () => {
+        setBookmarks(getBookmarks().filter((x: any) => !(x.s === b.s && x.a === b.a)));
+        toast(t('বুকমার্ক সরানো হয়েছে', 'Bookmark removed'));
+        render();
+      });
+      li.append(a, del);
+      ul.append(li);
+    }
+  }
+  window.addEventListener('mehrab:settings', render);
+  render();
+</script>

@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import PlacePicker from '../components/PlacePicker.astro';
+---
+<Base active="prayer" title="মাসিক নামাজের সময়সূচি" description="যেকোনো জেলার পুরো মাসের নামাজের সময়সূচি — প্রিন্ট বা PDF হিসেবে সংরক্ষণ করুন।">
+  <div class="wrap">
+    <h1 class="page-title"><T bn="মাসিক নামাজের সময়সূচি" en="Monthly prayer timetable" /></h1>
+    <div class="controls no-print">
+      <button class="btn ghost" id="prev" type="button" aria-label="Previous month">‹</button>
+      <strong id="month-label" class="month-label"></strong>
+      <button class="btn ghost" id="next" type="button" aria-label="Next month">›</button>
+      <button class="btn ghost" id="place" type="button"></button>
+      <button class="btn" id="print" type="button"><T bn="প্রিন্ট / PDF সংরক্ষণ" en="Print / save PDF" /></button>
+    </div>
+    <h2 class="print-title" id="print-title"></h2>
+    <div class="table-wrap card">
+      <table class="tt">
+        <thead>
+          <tr>
+            <th><T bn="তারিখ" en="Date" /></th>
+            <th><T bn="হিজরি" en="Hijri" /></th>
+            <th><T bn="সেহরি শেষ" en="Sehri ends" /></th>
+            <th><T bn="ফজর" en="Fajr" /></th>
+            <th><T bn="সূর্যোদয়" en="Sunrise" /></th>
+            <th><T bn="যোহর" en="Dhuhr" /></th>
+            <th><T bn="আসর" en="Asr" /></th>
+            <th><T bn="মাগরিব/ইফতার" en="Maghrib/Iftar" /></th>
+            <th><T bn="এশা" en="Isha" /></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="muted foot" id="foot"></p>
+  </div>
+  <PlacePicker />
+</Base>
+
+<style>
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .month-label { min-width: 150px; text-align: center; font-size: 1.1rem; }
+  #print { margin-left: auto; }
+  .table-wrap { overflow-x: auto; }
+  .tt { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+  .tt th, .tt td { padding: 9px 10px; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  .tt th { background: var(--primary); color: #fff; font-weight: 600; position: sticky; top: 0; }
+  .tt td:first-child { text-align: left; font-weight: 500; }
+  .tt tr.today td { background: var(--soft); font-weight: 600; }
+  .tt tr.fri td:first-child { color: var(--primary); }
+  [data-theme='dark'] .tt tr.fri td:first-child { color: #7fd1a3; }
+  .print-title { display: none; }
+  .foot { font-size: .85rem; margin-top: 12px; }
+  @media print {
+    .print-title { display: block; font-size: 16pt; }
+    .tt { font-size: 9pt; }
+    .tt th { background: #0F5132 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tt th, .tt td { padding: 3px 6px; }
+    .card { box-shadow: none; border: 0; }
+  }
+</style>
+
+<script>
+  import { num, t, getSettings } from '../lib/store.js';
+  import { timesFor, currentPlace, fmtTime } from '../lib/prayer.js';
+  import { dhakaParts, monthName, hijri } from '../lib/dates.js';
+
+  const now = dhakaParts();
+  let y = now.y, m = now.m;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  function render() {
+    const place = currentPlace();
+    const label = `${monthName(m)} ${num(y)}`;
+    $('month-label').textContent = label;
+    $('place').textContent = '📍 ' + place.label;
+    $('print-title').textContent = t(`নামাজের সময়সূচি — ${place.label}, ${label}`, `Prayer timetable — ${place.label}, ${label}`);
+    const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const body = $('rows');
+    body.innerHTML = '';
+    const f = (d: Date) => fmtTime(d, false);
+    for (let d = 1; d <= days; d++) {
+      const p = { y, m, d, wd: new Date(Date.UTC(y, m - 1, d)).getUTCDay() };
+      const tt = timesFor(p, place);
+      const h = hijri(p);
+      const tr = document.createElement('tr');
+      if (y === now.y && m === now.m && d === now.d) tr.className = 'today';
+      if (p.wd === 5) tr.classList.add('fri');
+      const cells = [`${num(d)} ${t(['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'][p.wd], ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][p.wd])}`, h ? `${num(h.d)}/${num(h.m)}` : '', f(tt.sehri), f(tt.fajr), f(tt.sunrise), f(tt.dhuhr), f(tt.asr), f(tt.maghrib), f(tt.isha)];
+      for (const c of cells) { const td = document.createElement('td'); td.textContent = c; tr.append(td); }
+      body.append(tr);
+    }
+    const s = getSettings();
+    $('foot').textContent = t(
+      `সময় ১২ ঘণ্টা ফরম্যাটে (ঢাকা সময়)। ফজর-সূর্যোদয় সকালে, বাকিগুলো দুপুর থেকে রাত। আসর: ${s.madhab === 'shafi' ? 'শাফেয়ী' : 'হানাফি'}। সেহরি শেষ = ফজরের ১ মিনিট আগে।`,
+      `Times are 12-hour, Dhaka time. Fajr and sunrise are AM; the rest are PM. Asr: ${s.madhab === 'shafi' ? "Shafi'i" : 'Hanafi'}. Sehri ends 1 minute before Fajr.`,
+    );
+  }
+  $('prev').addEventListener('click', () => { m--; if (m < 1) { m = 12; y--; } render(); });
+  $('next').addEventListener('click', () => { m++; if (m > 12) { m = 1; y++; } render(); });
+  $('print').addEventListener('click', () => window.print());
+  $('place').addEventListener('click', () => window.dispatchEvent(new Event('mehrab:open-place')));
+  window.addEventListener('mehrab:settings', render);
+  render();
+</script>

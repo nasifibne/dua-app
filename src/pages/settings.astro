@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import ReadingSettings from '../components/ReadingSettings.astro';
+import PlacePicker from '../components/PlacePicker.astro';
+import { METHODS, PRAYERS } from '../lib/prayer.js';
+import '@fontsource/amiri-quran/400.css';
+---
+<Base active="settings" title="সেটিংস">
+  <div class="wrap narrow">
+    <h1 class="page-title"><T bn="সেটিংস" en="Settings" /></h1>
+
+    <section class="card block">
+      <h2><T bn="সাধারণ" en="General" /></h2>
+      <div class="row">
+        <span><T bn="ভাষা" en="Language" /></span>
+        <div class="seg" data-key="lang">
+          <button type="button" value="bn">বাংলা</button><button type="button" value="en">English</button>
+        </div>
+      </div>
+      <div class="row">
+        <span><T bn="সংখ্যা" en="Numerals" /></span>
+        <div class="seg" data-key="numerals">
+          <button type="button" value="bn">১২৩</button><button type="button" value="en">123</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card block" id="prayer">
+      <h2><T bn="নামাজের সময়" en="Prayer times" /></h2>
+      <div class="row">
+        <span><T bn="এলাকা" en="Location" /></span>
+        <button class="btn ghost" type="button" id="place-btn"></button>
+      </div>
+      <label class="field">
+        <span><T bn="হিসাব পদ্ধতি" en="Calculation method" /></span>
+        <select id="method">
+          {Object.entries(METHODS).map(([k, v]) => <option value={k}>{v[0]} / {v[1]}</option>)}
+        </select>
+      </label>
+      <div class="row">
+        <span><T bn="আসরের মাযহাব" en="Asr school" /></span>
+        <div class="seg" data-key="madhab">
+          <button type="button" value="hanafi"><T bn="হানাফি" en="Hanafi" /></button><button type="button" value="shafi"><T bn="শাফেয়ী" en="Shafi'i" /></button>
+        </div>
+      </div>
+      <details class="adjust">
+        <summary><T bn="মিনিট সমন্বয় (স্থানীয় মসজিদের সাথে মেলাতে)" en="Minute adjustments (to match your local mosque)" /></summary>
+        <div class="adj-grid">
+          {PRAYERS.map((p) => (
+            <div class="adj" data-prayer={p.key}>
+              <span><T bn={p.bn} en={p.en} /></span>
+              <button type="button" class="icon-btn" data-d="-1" aria-label={`${p.en} −1`}>−</button>
+              <output data-num>০</output>
+              <button type="button" class="icon-btn" data-d="1" aria-label={`${p.en} +1`}>+</button>
+            </div>
+          ))}
+        </div>
+      </details>
+      <div class="row">
+        <span><T bn="হিজরি তারিখ সমন্বয়" en="Hijri date adjustment" /></span>
+        <div class="adj" id="hijri-adj">
+          <button type="button" class="icon-btn" data-d="-1" aria-label="Hijri −1">−</button>
+          <output></output>
+          <button type="button" class="icon-btn" data-d="1" aria-label="Hijri +1">+</button>
+        </div>
+      </div>
+      <p class="muted small" id="hijri-preview"></p>
+    </section>
+
+    <section class="card block" id="reading">
+      <h2><T bn="কুরআন পড়া" en="Quran reading" /></h2>
+      <ReadingSettings idPrefix="page" />
+    </section>
+
+    <section class="card block">
+      <h2><T bn="তথ্য" en="Data" /></h2>
+      <p class="muted small"><T bn="সব সেটিংস, বুকমার্ক ও পড়ার অগ্রগতি শুধু এই ডিভাইসে থাকে।" en="All settings, bookmarks and reading progress stay on this device." /></p>
+      <button class="btn ghost" type="button" id="reset"><T bn="সব সেটিংস মুছে ফেলুন" en="Reset all settings" /></button>
+    </section>
+  </div>
+  <PlacePicker />
+</Base>
+
+<style>
+  .block { padding: 18px; margin-bottom: 16px; display: grid; gap: 14px; }
+  .block h2 { font-size: 1.15rem; margin: 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .field { display: grid; gap: 6px; }
+  .seg { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 4px; }
+  .seg button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; color: var(--muted); font-weight: 500; }
+  .seg button[aria-pressed='true'] { background: var(--primary); color: #fff; }
+  .adjust summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; }
+  .adj-grid { display: grid; gap: 6px; margin-top: 8px; }
+  .adj { display: flex; align-items: center; gap: 4px; }
+  .adj > span { flex: 1; }
+  .adj output { min-width: 40px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .adj .icon-btn { border: 1px solid var(--line); font-size: 1.2rem; }
+  .small { font-size: .9rem; margin: 0; }
+</style>
+
+<script>
+  import { getSettings, saveSettings, num, t } from '../lib/store.js';
+  import { currentPlace } from '../lib/prayer.js';
+  import { hijriText, dhakaParts } from '../lib/dates.js';
+
+  const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n));
+
+  function sync() {
+    const s = getSettings() as any;
+    document.querySelectorAll<HTMLElement>('.seg').forEach((seg) => {
+      seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === s[seg.dataset.key!])));
+    });
+    document.getElementById('place-btn')!.textContent = '📍 ' + currentPlace(s).label;
+    (document.getElementById('method') as HTMLSelectElement).value = s.method;
+    document.querySelectorAll<HTMLElement>('.adj[data-prayer]').forEach((el) => { el.querySelector('output')!.textContent = signed(s.adjust[el.dataset.prayer!] || 0); });
+    document.querySelector('#hijri-adj output')!.textContent = signed(s.hijriOffset);
+    document.getElementById('hijri-preview')!.textContent = t('আজ: ', 'Today: ') + hijriText(dhakaParts());
+  }
+
+  document.querySelectorAll<HTMLElement>('.seg').forEach((seg) => seg.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button');
+    if (b) saveSettings({ [seg.dataset.key!]: b.value });
+  }));
+  document.getElementById('method')!.addEventListener('change', (e) => saveSettings({ method: (e.target as HTMLSelectElement).value }));
+  document.getElementById('place-btn')!.addEventListener('click', () => window.dispatchEvent(new Event('mehrab:open-place')));
+  document.querySelectorAll<HTMLElement>('.adj[data-prayer]').forEach((el) => el.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-d]');
+    if (!b) return;
+    const s = getSettings();
+    const k = el.dataset.prayer!;
+    const v = Math.max(-30, Math.min(30, (s.adjust[k] || 0) + +b.dataset.d!));
+    saveSettings({ adjust: { ...s.adjust, [k]: v } });
+  }));
+  document.getElementById('hijri-adj')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-d]');
+    if (!b) return;
+    saveSettings({ hijriOffset: Math.max(-3, Math.min(3, getSettings().hijriOffset + +b.dataset.d!)) });
+  });
+  document.getElementById('reset')!.addEventListener('click', () => {
+    if (!confirm(t('সব সেটিংস মুছে ফেলবেন? বুকমার্ক থাকবে।', 'Reset all settings? Bookmarks are kept.'))) return;
+    localStorage.removeItem('mehrab.settings');
+    location.reload();
+  });
+  window.addEventListener('mehrab:settings', sync);
+  sync();
+</script>

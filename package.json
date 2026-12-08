@@ -1,0 +1,21 @@
+{
+  "name": "mehrab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "verify": "node scripts/verify-text.mjs",
+    "pron": "node scripts/pronounce.mjs"
+  },
+  "dependencies": {
+    "@fontsource/amiri-quran": "^5.3.1",
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/noto-serif-bengali": "^5.3.1",
+    "adhan": "^4.4.6",
+    "astro": "^7.4.14"
+  }
+}

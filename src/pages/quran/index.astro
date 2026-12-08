@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { SURAHS, JUZ, bnNum } from '../../lib/quran.js';
+import { SURAH_ALIASES } from '../../data/surah-aliases.js';
+import '@fontsource/amiri-quran/400.css';
+import '@fontsource/noto-serif-bengali/600.css';
+
+const surahName = (n) => SURAHS[n - 1];
+---
+<Base active="quran" title="আল কুরআন" description="বাংলা অর্থসহ পূর্ণ আল কুরআন — ১১৪টি সূরা, পারা অনুযায়ী পড়ুন, যেখানে থেমেছিলেন সেখান থেকে শুরু করুন।">
+  <div class="wrap">
+    <h1 class="page-title"><T bn="আল কুরআন" en="The Holy Quran" /></h1>
+
+    <a class="card continue" id="continue" href="#" hidden>
+      <span class="c-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+      </span>
+      <span class="c-text">
+        <span class="c-label"><T bn="যেখানে থেমেছিলেন" en="Continue reading" /></span>
+        <strong id="continue-title"></strong>
+      </span>
+      <span class="c-go" aria-hidden="true">→</span>
+    </a>
+
+    <div class="tools">
+      <label class="sr-only" for="q"><T bn="সূরা খুঁজুন" en="Search surah" /></label>
+      <input type="search" id="q" placeholder="সূরা খুঁজুন — নাম বা নম্বর / Search by name or number" autocomplete="off" />
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="surah-list" id="tab-surah" type="button"><T bn="সূরা" en="Surah" /></button>
+        <button role="tab" aria-selected="false" aria-controls="juz-list" id="tab-juz" type="button"><T bn="পারা" en="Para (Juz)" /></button>
+      </div>
+    </div>
+
+    <ol class="list" id="surah-list" role="tabpanel" aria-labelledby="tab-surah">
+      {SURAHS.map((s) => (
+        <li data-search={`${s.n} ${s.bn} ${s.bnMeaning} ${s.tname} ${s.en} ${s.ar} ${SURAH_ALIASES[s.n] || ''}`} data-names={`${s.bn}|${s.tname}|${SURAH_ALIASES[s.n] || ''}`}>
+          <a href={`/quran/${s.n}/`} class="item">
+            <span class="num" data-num>{bnNum(s.n)}</span>
+            <span class="main">
+              <span class="name"><span data-l="bn">{s.bn}</span><span data-l="en">{s.tname}</span></span>
+              <span class="sub"><span data-l="bn">{s.bnMeaning}</span><span data-l="en">{s.en}</span></span>
+              <span class="meta">
+                <span data-num>{bnNum(s.ayahs)}</span> <T bn="আয়াত" en="ayahs" />{' · '}
+                {s.type === 'makki' ? <T bn="মাক্কী" en="Makki" /> : <T bn="মাদানী" en="Madani" />}
+              </span>
+            </span>
+            <span class="ar" lang="ar" dir="rtl">{s.ar}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="empty muted" id="empty" hidden><T bn="কোনো সূরা পাওয়া যায়নি।" en="No surah found." /></p>
+
+    <ol class="list" id="juz-list" role="tabpanel" aria-labelledby="tab-juz" hidden>
+      {JUZ.map((j) => (
+        <li>
+          <a href={`/quran/${j.s}/${j.a > 1 ? `#a${j.a}` : ''}`} class="item">
+            <span class="num" data-num>{bnNum(j.n)}</span>
+            <span class="main">
+              <span class="name"><T bn={`পারা ${bnNum(j.n)}`} en={`Para ${j.n}`} /></span>
+              <span class="sub">
+                <span data-l="bn">শুরু: সূরা {surahName(j.s).bn}, আয়াত {bnNum(j.a)}</span>
+                <span data-l="en">Starts: {surahName(j.s).tname} {j.s}:{j.a}</span>
+              </span>
+            </span>
+            <span class="ar" lang="ar" dir="rtl">{surahName(j.s).ar}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .continue {
+    display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 16px; text-decoration: none; color: inherit;
+    background: linear-gradient(90deg, var(--deep) 40%, rgba(11,61,46,.88)), var(--pattern), var(--deep); color: var(--on-deep); border: 0;
+  }
+  .c-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(201,162,39,.2); color: var(--gold); flex: none; }
+  .c-text { display: flex; flex-direction: column; flex: 1; }
+  .c-label { font-size: .85rem; opacity: .85; }
+  .c-go { font-size: 1.4rem; color: var(--gold); }
+  .tools { display: grid; gap: 12px; margin-bottom: 16px; position: sticky; top: 60px; z-index: 5; background: var(--surface); padding: 8px 0; }
+  .tabs { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 4px; justify-self: start; }
+  .tabs button { min-height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-weight: 500; color: var(--muted); }
+  .tabs button[aria-selected='true'] { background: var(--primary); color: #fff; }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  @media (min-width: 720px) { .list { grid-template-columns: 1fr 1fr; } }
+  .item {
+    display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 76px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit;
+  }
+  .item:hover { border-color: var(--primary); }
+  .num {
+    flex: none; display: grid; place-items: center; width: 42px; height: 42px; font-weight: 600; font-size: .95rem; color: var(--primary);
+    border: 2px solid var(--gold); border-radius: 50%;
+  }
+  [data-theme='dark'] .num { color: #9fdcb9; }
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .name { font-weight: 600; font-size: 1.08rem; }
+  .sub { color: var(--muted); font-size: .92rem; }
+  .meta { color: var(--muted); font-size: .8rem; }
+  .ar { font-family: var(--font-ar); font-size: 1.5rem; color: var(--primary); line-height: 1.4; }
+  [data-theme='dark'] .ar { color: #9fdcb9; }
+  li[hidden] { display: none; }
+</style>
+
+<script>
+  import { getLastRead, num, t, toEn } from '../../lib/store.js';
+  import { fold } from '../../lib/search.js';
+  import { SURAH_BN } from '../../data/surah-bn.js';
+
+  const last = getLastRead();
+  if (last) {
+    const c = document.getElementById('continue') as HTMLAnchorElement;
+    c.href = `/quran/${last.s}/#a${last.a}`;
+    document.getElementById('continue-title')!.textContent = t(`সূরা ${SURAH_BN[last.s - 1][0]}, আয়াত ${num(last.a)}`, `${last.name || 'Surah ' + last.s}, ayah ${last.a}`);
+    c.hidden = false;
+  }
+
+  const norm = fold;
+  // Strip a leading "al-", "an-", "আল-" … so "nas" matches An-Nas exactly.
+  const bare = (x: string) => fold(x.replace(/^(al|an|ar|as|at|ad|az|ash|aal|আল|আন|আর|আস|আত|আদ|আয|আশ)[-\s]/i, ''));
+  const items = [...document.querySelectorAll<HTMLLIElement>('#surah-list li')].map((li) => ({
+    li, key: norm(li.dataset.search!), n: li.dataset.search!.split(' ')[0],
+    names: li.dataset.names!.split(/[|]/).flatMap((x, i) => (i === 2 ? x.split(/\s+(?=[^\s])/) : [x])).filter(Boolean).map(bare),
+  }));
+  const q = document.getElementById('q') as HTMLInputElement;
+  q.addEventListener('input', () => {
+    const v = norm(q.value.trim());
+    if (v) showTab('surah');
+    let shown = 0;
+    for (const it of items) {
+      let rank = -1;
+      if (!v) rank = 0;
+      else if (/^\d+$/.test(v)) rank = it.n === v ? 0 : it.n.startsWith(v) ? 1 : -1;
+      else if (it.names.includes(v)) rank = 0;
+      else if (it.names.some((x) => x.startsWith(v))) rank = 1;
+      else if (it.key.includes(v)) rank = 2;
+      it.li.hidden = rank < 0;
+      it.li.style.order = rank > 0 ? String(rank) : '';
+      if (rank >= 0) shown++;
+    }
+    document.getElementById('empty')!.hidden = shown > 0;
+  });
+
+  function showTab(which: 'surah' | 'juz') {
+    document.getElementById('tab-surah')!.setAttribute('aria-selected', String(which === 'surah'));
+    document.getElementById('tab-juz')!.setAttribute('aria-selected', String(which === 'juz'));
+    document.getElementById('surah-list')!.hidden = which !== 'surah';
+    document.getElementById('juz-list')!.hidden = which !== 'juz';
+  }
+  document.getElementById('tab-surah')!.addEventListener('click', () => showTab('surah'));
+  document.getElementById('tab-juz')!.addEventListener('click', () => showTab('juz'));
+  if (location.hash === '#para') showTab('juz');
+</script>

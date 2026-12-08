@@ -1,0 +1,62 @@
+---
+// Page for the alem / hafiz who checks the draft Bangla pronunciation. Not linked from the menus.
+import Base from '../layouts/Base.astro';
+import { SURAHS, bnNum } from '../lib/quran.js';
+import { isPronApproved } from '../config.js';
+const approvedCount = SURAHS.filter((s) => isPronApproved(s.n)).length;
+---
+<Base title="উচ্চারণ যাচাই">
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="wrap narrow">
+    <h1 class="page-title">বাংলা উচ্চারণ যাচাই</h1>
+    <div class="card box">
+      <p>এই সাইটের বাংলা উচ্চারণ (উচ্চারণ) আরবি হরকত থেকে নিয়ম অনুযায়ী স্বয়ংক্রিয়ভাবে তৈরি একটি <strong>খসড়া</strong>। কোনো আলেম বা হাফেজ সূরা ধরে ধরে যাচাই করে অনুমোদন না দেওয়া পর্যন্ত সাধারণ পাঠকেরা তা দেখতে পান না।</p>
+      <p>অনুমোদিত সূরা: <strong>{bnNum(approvedCount)}</strong> / ১১৪</p>
+      <div class="row">
+        <button class="btn" type="button" id="review-on">রিভিউ মোড চালু করুন</button>
+        <button class="btn ghost" type="button" id="review-off">রিভিউ মোড বন্ধ করুন</button>
+      </div>
+      <p class="muted small" id="review-state"></p>
+    </div>
+
+    <h2>যেভাবে যাচাই করবেন</h2>
+    <ol class="steps">
+      <li>ওপরের বোতামে রিভিউ মোড চালু করুন। (এটি শুধু এই ব্রাউজারে কাজ করবে।)</li>
+      <li>নিচ থেকে একটি সূরা খুলুন। প্রতিটি আয়াতে আরবির নিচে হলুদ ড্যাশ দাগসহ খসড়া উচ্চারণ দেখা যাবে।</li>
+      <li>ভুল পেলে সূরা ও আয়াত নম্বর, ভুল লেখা এবং সঠিক লেখা লিখে রাখুন (যেমন: ২:২৫৫ — ভুল: “…”, সঠিক: “…”)।</li>
+      <li>তালিকাটি সাইটের দায়িত্বপ্রাপ্ত ব্যক্তিকে পাঠান। সংশোধনের পর সূরাটি অনুমোদিত তালিকায় যোগ করা হবে এবং সবাই দেখতে পাবেন।</li>
+    </ol>
+    <p class="muted small">লক্ষ্য রাখুন: বাংলা অক্ষরে আরবির সব উচ্চারণ (যেমন ث/س/ص, ذ/ز/ظ, মাদ্দের দৈর্ঘ্য, গুন্নাহ) পুরোপুরি প্রকাশ করা যায় না; তাই শুরুতেই পাঠকদের বলা থাকবে যে সঠিক তিলাওয়াত শিক্ষকের কাছে শেখা জরুরি।</p>
+
+    <h2>সূরা তালিকা</h2>
+    <ul class="list">
+      {SURAHS.map((s) => (
+        <li>
+          <a href={`/quran/${s.n}/`}>{bnNum(s.n)}. {s.bn}</a>
+          {isPronApproved(s.n) ? <span class="chip ok">অনুমোদিত</span> : <span class="chip">খসড়া</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .box { padding: 18px; display: grid; gap: 10px; }
+  .box p { margin: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  h2 { font-family: var(--font-head); font-size: 1.25rem; margin-top: 28px; }
+  .steps li { margin-bottom: 8px; }
+  .small { font-size: .9rem; }
+  .list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .chip.ok { background: var(--primary); color: #fff; }
+</style>
+
+<script>
+  import { isReviewMode, saveSettings } from '../lib/store.js';
+  const state = document.getElementById('review-state')!;
+  const show = () => { state.textContent = isReviewMode() ? 'রিভিউ মোড চালু আছে। সূরা খুললে খসড়া উচ্চারণ দেখা যাবে।' : 'রিভিউ মোড বন্ধ আছে।'; };
+  document.getElementById('review-on')!.addEventListener('click', () => { localStorage.setItem('mehrab.review', '1'); saveSettings({ layers: 'all' }); show(); });
+  document.getElementById('review-off')!.addEventListener('click', () => { localStorage.removeItem('mehrab.review'); saveSettings({ layers: 'ar-bn' }); show(); });
+  show();
+</script>

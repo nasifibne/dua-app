@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import { META } from '../lib/quran.js';
+---
+<Base title="আমাদের সম্পর্কে">
+  <div class="wrap narrow prose">
+    <h1 class="page-title"><T bn="মেহরাব সম্পর্কে" en="About Mehrab" /></h1>
+    <p>
+      <T bn="মেহরাব হলো মসজিদের সেই কিবলামুখী স্থান যেখানে ইমাম নামাজ পড়ান ও কুরআন তিলাওয়াত করেন। এই ওয়েবসাইটের দুটি কাজ: বাংলাদেশের যেকোনো জায়গার আজকের সঠিক নামাজের সময় দেখানো, এবং বাংলা অর্থসহ আরামে কুরআন পড়ার সুযোগ দেওয়া।"
+         en="The mehrab is the niche in every mosque that faces the Qibla, where the imam leads salah and recites the Quran. This site does two things: shows accurate prayer times for any place in Bangladesh, and lets you read the Quran comfortably with Bangla meaning." />
+    </p>
+    <p><T bn="সম্পূর্ণ বিনামূল্যে, বিজ্ঞাপন নেই, কোনো ব্যক্তিগত তথ্য সংগ্রহ করা হয় না। একবার খোলা পৃষ্ঠা ইন্টারনেট ছাড়াও কাজ করে।" en="Completely free, no ads, no personal data collected. Pages you have opened keep working without internet." /></p>
+
+    <h2><T bn="কৃতজ্ঞতা ও উৎস" en="Sources and credits" /></h2>
+    <ul>
+      <li>
+        <strong><T bn="আরবি পাঠ:" en="Arabic text:" /></strong>
+        Tanzil Quran Text (Uthmani, Version 1.1), © Tanzil Project, Creative Commons Attribution 3.0 — <a href="https://tanzil.net" rel="noopener">tanzil.net</a>.
+        <T bn="পাঠ হুবহু, কোনো পরিবর্তন ছাড়া ব্যবহার করা হয়েছে।" en="Used verbatim, without any change." />
+      </li>
+      <li>
+        <strong><T bn="বাংলা অনুবাদ ও টীকা:" en="Bangla translation and notes:" /></strong>
+        <T bn="ড. আবু বকর মুহাম্মাদ যাকারিয়া" en="Dr. Abu Bakr Muhammad Zakaria" />, <a href="https://quranenc.com/bn/browse/bengali_zakaria" rel="noopener">QuranEnc.com</a>{META.translationVersion && ` (${META.translationVersion})`}.
+        <T bn="অপরিবর্তিত।" en="Unchanged." />
+      </li>
+      <li><strong><T bn="নামাজের সময়ের হিসাব:" en="Prayer calculation:" /></strong> <a href="https://github.com/batoulapps/adhan-js" rel="noopener">adhan-js</a> (MIT).</li>
+      <li><strong><T bn="ফন্ট:" en="Fonts:" /></strong> Amiri Quran, Hind Siliguri, Noto Serif Bengali (SIL Open Font License).</li>
+    </ul>
+
+    <h2><T bn="নামাজের সময় কীভাবে হিসাব হয়" en="How prayer times are calculated" /></h2>
+    <ul>
+      <li><T bn="পদ্ধতি: ইউনিভার্সিটি অব ইসলামিক সায়েন্সেস, করাচি (ফজর ও এশা ১৮°)। আসর: হানাফি (ছায়া × ২)।" en="Method: University of Islamic Sciences, Karachi (Fajr and Isha 18°). Asr: Hanafi (shadow × 2)." /></li>
+      <li><T bn="নিরাপত্তার জন্য যোহরে +২ মিনিট ও মাগরিবে +২ মিনিট যোগ করা হয়; সেহরির শেষ সময় ফজরের ১ মিনিট আগে।" en="For safety, Dhuhr is +2 min and Maghrib +2 min; Sehri ends 1 minute before Fajr." /></li>
+      <li><T bn="সময় অঞ্চল: ঢাকা (UTC+৬)। স্থানীয় মসজিদের সাথে মেলাতে সেটিংসে মিনিট সমন্বয় করা যায়।" en="Time zone: Dhaka (UTC+6). You can adjust minutes in Settings to match your local mosque." /></li>
+      <li><T bn="হিজরি তারিখ চাঁদ দেখার উপর নির্ভর করে, তাই এক দিন কম-বেশি হতে পারে — সেটিংসে ঠিক করে নিন।" en="The Hijri date depends on moon sighting and may differ by a day — adjust it in Settings." /></li>
+    </ul>
+
+    <details>
+      <summary><T bn="Tanzil কপিরাইট নোটিশ" en="Tanzil copyright notice" /></summary>
+      <pre>{META.tanzilLicense}</pre>
+    </details>
+  </div>
+</Base>
+
+<style>
+  .prose h2 { font-family: var(--font-head); font-size: 1.3rem; margin-top: 28px; }
+  .prose li { margin-bottom: 8px; }
+  details { margin-top: 24px; }
+  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; }
+  pre { white-space: pre-wrap; font-size: .8rem; background: var(--soft); padding: 12px; border-radius: 12px; }
+</style>

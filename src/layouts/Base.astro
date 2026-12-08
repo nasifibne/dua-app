@@ -1,0 +1,103 @@
+---
+import '@fontsource/hind-siliguri/400.css';
+import '@fontsource/hind-siliguri/600.css';
+import '../styles/global.css';
+import T from '../components/T.astro';
+
+const { title, description = 'আজকের সঠিক নামাজের সময় এবং বাংলা অর্থসহ আল কুরআন — Mehrab', active = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const fullTitle = title ? `${title} · মেহরাব` : 'মেহরাব — নামাজের সময় ও আল কুরআন';
+const nav = [
+  { id: 'prayer', href: '/', bn: 'নামাজের সময়', en: 'Prayer times' },
+  { id: 'quran', href: '/quran/', bn: 'কুরআন', en: 'Quran' },
+  { id: 'bookmarks', href: '/bookmarks/', bn: 'বুকমার্ক', en: 'Bookmarks' },
+  { id: 'settings', href: '/settings/', bn: 'সেটিংস', en: 'Settings' },
+];
+---
+<!doctype html>
+<html lang="bn" data-lang="bn" data-theme="light" data-layers="ar-bn" data-numerals="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B3D2E" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <script is:inline>
+      // Apply saved settings before first paint (no flash of the wrong theme or language).
+      try {
+        var s = JSON.parse(localStorage.getItem('mehrab.settings') || '{}');
+        var d = document.documentElement;
+        if (s.lang) { d.lang = s.lang; d.dataset.lang = s.lang; }
+        if (s.theme) d.dataset.theme = s.theme;
+        if (s.layers) d.dataset.layers = s.layers;
+        if (s.numerals) d.dataset.numerals = s.numerals;
+        if (s.arSize) d.style.setProperty('--ar-size', s.arSize + 'px');
+        if (s.bnSize) d.style.setProperty('--bn-size', s.bnSize + 'px');
+      } catch (e) {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="/" aria-label="মেহরাব — Mehrab">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 30V15C6 9 11 4.5 16 2c5 2.5 10 7 10 13v15" fill="none" stroke="#C9A227" stroke-width="2.4" stroke-linecap="round"/><path d="M11 30V17c0-3 2.2-5.6 5-7 2.8 1.4 5 4 5 7v13" fill="none" stroke="#F2F7F3" stroke-width="2" stroke-linecap="round"/><path d="M3 30h26" stroke="#C9A227" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <T bn="মেহরাব" en="Mehrab" />
+        </a>
+        <nav class="top-nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={active === n.id ? 'page' : undefined}><T bn={n.bn} en={n.en} /></a>)}
+        </nav>
+        <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language / ভাষা পরিবর্তন"><span data-l="bn">English</span><span data-l="en">বাংলা</span></button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong><T bn="মেহরাব" en="Mehrab" /></strong> — <T bn="বিনামূল্যে, বিজ্ঞাপনমুক্ত। কোনো তথ্য সংগ্রহ করা হয় না।" en="Free, no ads. No personal data collected." /></p>
+        <p>
+          <T bn="আরবি পাঠ:" en="Arabic text:" /> <a href="https://tanzil.net" rel="noopener">Tanzil Project</a> ·
+          <T bn="বাংলা অনুবাদ: ড. আবু বকর মুহাম্মাদ যাকারিয়া," en="Bangla translation: Dr. Abu Bakr Muhammad Zakaria," /> <a href="https://quranenc.com/bn/browse/bengali_zakaria" rel="noopener">QuranEnc.com</a>
+        </p>
+        <p><a href="/about/"><T bn="আমাদের সম্পর্কে ও কৃতজ্ঞতা" en="About & credits" /></a></p>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Tabs">
+      <a href="/" aria-current={active === 'prayer' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M8.5 21v-7a3.5 3.5 0 0 1 7 0v7"/><path d="M2 21h20"/><path d="M12 3V1.5"/></svg>
+        <T bn="নামাজের সময়" en="Prayer" />
+      </a>
+      <a href="/quran/" aria-current={active === 'quran' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5V4.5C17 4 14 4.4 12 6z"/><path d="M12 6v14.5"/></svg>
+        <T bn="কুরআন" en="Quran" />
+      </a>
+      <a href="/settings/" aria-current={active === 'settings' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <T bn="সেটিংস" en="Settings" />
+      </a>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      import { saveSettings, getSettings, applyDocumentSettings } from '../lib/store.js';
+      const review = new URLSearchParams(location.search).get('review');
+      if (review === '1') localStorage.setItem('mehrab.review', '1');
+      if (review === '0') localStorage.removeItem('mehrab.review');
+      applyDocumentSettings();
+      document.getElementById('lang-btn')?.addEventListener('click', () => {
+        const lang = getSettings().lang === 'en' ? 'bn' : 'en';
+        saveSettings({ lang, numerals: lang });
+      });
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost' || new URLSearchParams(location.search).has('sw')) {
+        navigator.serviceWorker?.register('/sw.js').catch(() => {});
+      }
+    </script>
+  </body>
+</html>

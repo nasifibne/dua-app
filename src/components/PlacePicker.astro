@@ -1,0 +1,120 @@
+---
+// Dialog for choosing a location: GPS or one of the 64 districts.
+import T from './T.astro';
+import { DISTRICTS, DIVISIONS } from '../data/districts.js';
+const groups = Object.entries(DIVISIONS).map(([id, names]) => ({ id, names, items: DISTRICTS.filter((d) => d[3] === id) }));
+---
+<dialog id="place-dialog" class="place-dialog">
+  <form method="dialog" class="pd-inner">
+    <h2><T bn="আপনার এলাকা বেছে নিন" en="Choose your location" /></h2>
+    <p class="muted"><T bn="সঠিক সময়ের জন্য আপনার জেলা দিন। তথ্যটি শুধু এই ফোনেই থাকে।" en="Pick your district for accurate times. It is stored only on this device." /></p>
+    <button type="button" class="btn" id="gps-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+      <T bn="জিপিএস দিয়ে খুঁজুন" en="Use my location (GPS)" />
+    </button>
+    <p class="gps-status muted" id="gps-status" role="status"></p>
+    <label for="district-select" class="pd-label"><T bn="অথবা জেলা বেছে নিন" en="Or pick a district" /></label>
+    <select id="district-select">
+      {groups.map((g) => (
+        <optgroup label={`${g.names[0]} · ${g.names[1]}`}>
+          {g.items.map((d) => <option value={d[0]}>{d[1]} ({d[2]})</option>)}
+        </optgroup>
+      ))}
+    </select>
+    <div class="pd-actions">
+      <button class="btn ghost" value="cancel" type="submit"><T bn="বাতিল" en="Cancel" /></button>
+      <button class="btn" id="district-save" type="button"><T bn="সংরক্ষণ" en="Save" /></button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .place-dialog { border: 0; border-radius: 20px; padding: 0; width: min(440px, calc(100vw - 24px)); background: var(--card); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .place-dialog::backdrop { background: rgba(8, 30, 22, .55); }
+  .pd-inner { padding: 22px; display: grid; gap: 12px; }
+  .pd-inner h2 { font-size: 1.3rem; margin: 0; }
+  .pd-inner p { margin: 0; }
+  .pd-label { font-weight: 600; margin-top: 6px; }
+  .pd-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+  .gps-status:empty { display: none; }
+  .gps-status.error { color: #9b2c2c; background: #fdecec; padding: 8px 12px; border-radius: 10px; }
+  :global([data-theme='dark']) .gps-status.error { color: #ffb4b4; background: #3a1717; }
+</style>
+
+<script>
+  import { saveSettings, getSettings, t } from '../lib/store.js';
+  import { nearestDistrict } from '../lib/prayer.js';
+  const dlg = document.getElementById('place-dialog') as HTMLDialogElement;
+  const sel = document.getElementById('district-select') as HTMLSelectElement;
+  const status = document.getElementById('gps-status')!;
+
+  window.addEventListener('mehrab:open-place', () => {
+    const s = getSettings();
+    sel.value = s.place?.type === 'district' ? s.place.id : s.place?.type === 'gps' ? nearestDistrict(s.place.lat, s.place.lng)[0] : 'dhaka';
+    status.textContent = '';
+    dlg.showModal();
+  });
+  document.getElementById('district-save')!.addEventListener('click', () => {
+    saveSettings({ place: { type: 'district', id: sel.value } });
+    dlg.close();
+  });
+  const gpsBtn = document.getElementById('gps-btn') as HTMLButtonElement;
+  const say = (bn: string, en: string, isError = true) => { status.textContent = t(bn, en); status.classList.toggle('error', isError); };
+
+  // Bangladesh bounding box (with a small margin). Outside it, district times would be wrong.
+  const inBangladesh = (lat: number, lng: number) => lat > 20.3 && lat < 26.8 && lng > 87.9 && lng < 92.8;
+
+  function locate(highAccuracy: boolean) {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        gpsBtn.disabled = false;
+        const lat = +pos.coords.latitude.toFixed(4), lng = +pos.coords.longitude.toFixed(4);
+        if (!inBangladesh(lat, lng)) {
+          say('আপনার অবস্থান বাংলাদেশের বাইরে মনে হচ্ছে। এই সাইটের সময় শুধু বাংলাদেশের জন্য — নিচ থেকে জেলা বেছে নিন।',
+              'Your location seems to be outside Bangladesh. Times here are for Bangladesh only — please pick a district below.');
+          return;
+        }
+        const near = nearestDistrict(lat, lng);
+        sel.value = near[0];
+        saveSettings({ place: { type: 'gps', lat, lng } });
+        dlg.close();
+      },
+      (err) => {
+        // A quick low-accuracy fix can time out indoors; try once more with GPS hardware.
+        if (err.code === err.TIMEOUT && !highAccuracy) return locate(true);
+        gpsBtn.disabled = false;
+        if (err.code === err.PERMISSION_DENIED) {
+          say('অবস্থান জানার অনুমতি বন্ধ আছে। ব্রাউজারের ঠিকানা-বারের 🔒 চিহ্নে চাপ দিয়ে Location “Allow” করুন, অথবা নিচ থেকে জেলা বেছে নিন।',
+              'Location permission is blocked. Tap the 🔒 icon in the address bar and allow Location, or pick a district below.');
+        } else if (err.code === err.TIMEOUT) {
+          say('অবস্থান পেতে দেরি হচ্ছে। ফোনের Location/GPS চালু আছে কিনা দেখুন, অথবা নিচ থেকে জেলা বেছে নিন।',
+              'Finding your location took too long. Check that Location/GPS is on, or pick a district below.');
+        } else {
+          say('অবস্থান পাওয়া যায়নি। ফোনের Location/GPS চালু করে আবার চেষ্টা করুন, অথবা নিচ থেকে জেলা বেছে নিন।',
+              'Could not get your location. Turn on Location/GPS and try again, or pick a district below.');
+        }
+      },
+      { enableHighAccuracy: highAccuracy, timeout: highAccuracy ? 20000 : 10000, maximumAge: 600000 },
+    );
+  }
+
+  gpsBtn.addEventListener('click', () => {
+    if (!window.isSecureContext) {
+      say('জিপিএস শুধু নিরাপদ (https) সংযোগে কাজ করে। নিচ থেকে জেলা বেছে নিন।', 'GPS only works over a secure (https) connection. Please pick a district below.');
+      return;
+    }
+    if (!navigator.geolocation) { say('এই ব্রাউজারে জিপিএস নেই। নিচ থেকে জেলা বেছে নিন।', 'GPS is not available in this browser. Please pick a district below.'); return; }
+    say('অবস্থান খোঁজা হচ্ছে…', 'Finding your location…', false);
+    gpsBtn.disabled = true;
+    locate(false);
+  });
+
+  // Changing the dropdown is enough to choose; Save confirms. Also save on Enter.
+  sel.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('district-save')!.click(); } });
+
+  // First visit: ask for the location right away (the draft's flow), once per device.
+  if (!getSettings().place && !localStorage.getItem('mehrab.askedPlace') && document.querySelector('[data-auto-place]')) {
+    localStorage.setItem('mehrab.askedPlace', '1');
+    window.dispatchEvent(new Event('mehrab:open-place'));
+  }
+</script>
